@@ -61,6 +61,14 @@ export function ringValue(remaining: Remaining): string {
   return remaining.unit === 'km' ? formatKm(remaining.value) : formatDays(Math.abs(remaining.value));
 }
 
+/** Delivery date against the driving the car has left; null days means the part is already overdue. */
+export function describeDelivery(date: string, daysOfDriving: number | null, inTime: boolean): string {
+  const arrives = `Dostawa ${formatDate(date)}.`;
+  if (daysOfDriving === null) return `${arrives} Do tego czasu nie jedź: limit już minął.`;
+  if (inTime) return `${arrives} Zdążysz: zostało ok. ${formatDays(daysOfDriving)} normalnej jazdy.`;
+  return `${arrives} Może nie zdążyć: zostało ok. ${formatDays(daysOfDriving)} jazdy. Wybierz szybszą dostawę.`;
+}
+
 export const DIFFICULTY_LABEL = { 1: 'Łatwa', 2: 'Średnia', 3: 'Trudna' } as const;
 
 export const RISK_LABEL = {

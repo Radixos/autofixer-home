@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Keyboard, KeyboardAvoidingView, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import Animated, { Easing, FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ItemView } from '../../domain/status';
@@ -29,6 +29,13 @@ export function HomeScreen() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerBottom, setHeaderBottom] = useState(0);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const scroll = useRef<ScrollViewInstance>(null);
+
+  // The AI question field is the only input and sits at the end of the page: bring it above the keyboard.
+  useEffect(() => {
+    const sub = Keyboard.addListener('keyboardDidShow', () => scroll.current?.scrollToEnd({ animated: true }));
+    return () => sub.remove();
+  }, []);
 
   const openItems = status.items.filter((v) => !garage.isDone(v.item.id));
   const doneItems = status.items.filter((v) => garage.isDone(v.item.id));
@@ -51,48 +58,51 @@ export function HomeScreen() {
         <CarSwitcher car={car} open={menuOpen} onPress={() => setMenuOpen(!menuOpen)} />
       </View>
 
-      <ScrollView
-        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.xxl }]}
-        keyboardShouldPersistTaps="handled"
-      >
-        {/* Keyed by car: switching cars fades the whole picture in, so the change is felt, not just read. */}
-        <Animated.View key={car.id} entering={FadeIn.duration(motion.enterMs)} style={styles.stack}>
-          <StatusHero
-            status={status}
-            onResolve={() => sheet.show({ mode: 'resolve', itemId: status.worst.item.id })}
-          />
+      <KeyboardAvoidingView style={styles.fill} behavior="padding">
+        <ScrollView
+          ref={scroll}
+          contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.xxl }]}
+          keyboardShouldPersistTaps="handled"
+        >
+          {/* Keyed by car: switching cars fades the whole picture in, so the change is felt, not just read. */}
+          <Animated.View key={car.id} entering={FadeIn.duration(motion.enterMs)} style={styles.stack}>
+            <StatusHero
+              status={status}
+              onResolve={() => sheet.show({ mode: 'resolve', itemId: status.worst.item.id })}
+            />
 
-          <View style={styles.card}>
-            <Animated.View layout={SLIDE}>
-              <Text variant="title" accessibilityRole="header">
-                Najbliższe
-              </Text>
-            </Animated.View>
-            {openItems.length === 0 && (
-              <Animated.View key="all-done" layout={SLIDE} {...FADE}>
-                <Text variant="body" color={colors.inkMuted}>
-                  Nic pilnego. Wszystko zrobione.
-                </Text>
-              </Animated.View>
-            )}
-            {openItems.map(renderRow)}
-            {doneItems.length > 0 && (
-              <Animated.View key="done-heading" layout={SLIDE} {...FADE} style={styles.doneHeading}>
+            <View style={styles.card}>
+              <Animated.View layout={SLIDE}>
                 <Text variant="title" accessibilityRole="header">
-                  Zrobione
+                  Najbliższe
                 </Text>
               </Animated.View>
-            )}
-            {doneItems.map(renderRow)}
-          </View>
+              {openItems.length === 0 && (
+                <Animated.View key="all-done" layout={SLIDE} {...FADE}>
+                  <Text variant="body" color={colors.inkMuted}>
+                    Nic pilnego. Wszystko zrobione.
+                  </Text>
+                </Animated.View>
+              )}
+              {openItems.map(renderRow)}
+              {doneItems.length > 0 && (
+                <Animated.View key="done-heading" layout={SLIDE} {...FADE} style={styles.doneHeading}>
+                  <Text variant="title" accessibilityRole="header">
+                    Zrobione
+                  </Text>
+                </Animated.View>
+              )}
+              {doneItems.map(renderRow)}
+            </View>
 
-          <MechanicCard
-            questions={car.mechanic}
-            onAsk={(question) => sheet.show({ mode: 'mechanic', question })}
-            onAskFree={(label) => sheet.show({ mode: 'mechanic', question: { label } })}
-          />
-        </Animated.View>
-      </ScrollView>
+            <MechanicCard
+              questions={car.mechanic}
+              onAsk={(question) => sheet.show({ mode: 'mechanic', question })}
+              onAskFree={(label) => sheet.show({ mode: 'mechanic', question: { label } })}
+            />
+          </Animated.View>
+        </ScrollView>
+      </KeyboardAvoidingView>
 
       <CarMenu
         open={menuOpen}
@@ -117,6 +127,7 @@ export function HomeScreen() {
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.page },
+  fill: { flex: 1 },
   header: { paddingHorizontal: space.lg, paddingBottom: space.sm, backgroundColor: colors.page, zIndex: 1 },
   content: { paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.lg },
   stack: { gap: space.lg },

@@ -11,9 +11,10 @@ import { HomeScreen } from './src/features/home/HomeScreen';
 import { colors } from './src/theme';
 
 export default function App() {
-  const [fontsLoaded] = useFonts({ Montserrat_500Medium, Montserrat_600SemiBold, Montserrat_700Bold });
+  const [fontsLoaded, fontError] = useFonts({ Montserrat_500Medium, Montserrat_600SemiBold, Montserrat_700Bold });
   // The page colour shows for the few frames before fonts load, so there is no flash of system font.
-  if (!fontsLoaded) return <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.page }} />;
+  // If loading fails, the app still opens and the system font takes over.
+  if (!fontsLoaded && !fontError) return <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.page }} />;
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

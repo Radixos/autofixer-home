@@ -1,5 +1,5 @@
 import type { Car } from '../data/types';
-import { describeRemaining, fillAnswer, formatKm, plural, summarize } from './copy';
+import { describeDelivery, describeRemaining, fillAnswer, formatKm, plural, summarize } from './copy';
 import { carStatus } from './status';
 
 const NBSP = ' ';
@@ -64,4 +64,12 @@ test('fillAnswer takes its facts from the live item, and refuses unknown ids', (
   const views = carStatus(car).items;
   expect(fillAnswer('OC: {{remaining:oc}}.', car, views)).toBe(`OC: 2${NBSP}dni po terminie (11 grudnia 2026).`);
   expect(() => fillAnswer('{{remaining:nope}}', car, views)).toThrow('unknown item "nope"');
+});
+
+test('delivery sentence uses the Polish plural and reads right for any part name', () => {
+  expect(describeDelivery('2026-12-15', 1, false)).toBe(
+    `Dostawa 15 grudnia 2026. Może nie zdążyć: zostało ok. 1${NBSP}dzień jazdy. Wybierz szybszą dostawę.`,
+  );
+  expect(describeDelivery('2026-12-15', 26, true)).toBe(`Dostawa 15 grudnia 2026. Zdążysz: zostało ok. 26${NBSP}dni normalnej jazdy.`);
+  expect(describeDelivery('2026-12-15', null, false)).toBe('Dostawa 15 grudnia 2026. Do tego czasu nie jedź: limit już minął.');
 });

@@ -55,7 +55,6 @@ export function SheetRouter({ request: r, garage, sheet, cart }: Props) {
     return (
       <PartsContent
         car={car}
-        item={item}
         part={item.part}
         remaining={view.remaining}
         inCart={cart.has(car.id, item.id)}

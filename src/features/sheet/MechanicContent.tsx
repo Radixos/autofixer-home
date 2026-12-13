@@ -16,6 +16,12 @@ function useTyping(text: string): { shown: string; finished: boolean } {
   const reduceMotion = useReducedMotion();
   const words = text.split(' ');
   const [count, setCount] = useState(reduceMotion ? words.length : 0);
+  // A new answer (the car data changed while open) starts typing from the beginning.
+  const [typedText, setTypedText] = useState(text);
+  if (typedText !== text) {
+    setTypedText(text);
+    setCount(reduceMotion ? words.length : 0);
+  }
   useEffect(() => {
     if (count >= words.length) return;
     const timer = setTimeout(() => setCount((c) => c + 1), 1000 / motion.typingWordsPerSecond);

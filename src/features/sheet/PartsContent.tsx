@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import type { Car, Item, Part } from '../../data';
-import { formatDate, formatDays } from '../../domain/copy';
+import type { Car, Part } from '../../data';
+import { describeDelivery, formatDate, formatDays } from '../../domain/copy';
 import { planKit } from '../../domain/kit';
 import type { Remaining } from '../../domain/status';
 import { colors, radius, space, status, touch } from '../../theme';
@@ -12,7 +12,6 @@ import { Text } from '../../ui/Text';
 
 type Props = {
   car: Car;
-  item: Item;
   part: Part;
   remaining: Remaining;
   inCart: boolean;
@@ -21,7 +20,7 @@ type Props = {
 };
 
 /** Step 2 of the fix: pick a distributor offer, check the kit against past orders, see if it arrives in time. */
-export function PartsContent({ car, item, part, remaining, inCart, onBack, onAddToCart }: Props) {
+export function PartsContent({ car, part, remaining, inCart, onBack, onAddToCart }: Props) {
   const [offerId, setOfferId] = useState(part.offers[0].id);
   const [addedBack, setAddedBack] = useState<string[]>([]);
   const plan = planKit(part, car, remaining, offerId, addedBack);
@@ -117,7 +116,7 @@ export function PartsContent({ car, item, part, remaining, inCart, onBack, onAdd
 
       <Appear index={3} style={[styles.delivery, { backgroundColor: plan.arrivesInTime ? status.ok.tint : status.soon.tint }]}>
         <Text variant="label" color={plan.arrivesInTime ? status.ok.onLight : status.soon.onLight}>
-          {deliveryLine(plan.deliveryDate, plan.daysOfDriving, plan.arrivesInTime, item.title)}
+          {describeDelivery(plan.deliveryDate, plan.daysOfDriving, plan.arrivesInTime)}
         </Text>
       </Appear>
 
@@ -132,12 +131,6 @@ export function PartsContent({ car, item, part, remaining, inCart, onBack, onAdd
   );
 }
 
-function deliveryLine(date: string, daysOfDriving: number | null, inTime: boolean, title: string): string {
-  const arrives = `Dostawa ${formatDate(date)}.`;
-  if (daysOfDriving === null) return `${arrives} Do tego czasu nie jedź: ${title.toLowerCase()} są po limicie.`;
-  if (inTime) return `${arrives} Zdążysz: zostało ok. ${daysOfDriving} dni normalnej jazdy.`;
-  return `${arrives} Może nie zdążyć: zostało ok. ${daysOfDriving} dni jazdy. Wybierz szybszą dostawę.`;
-}
 
 const styles = StyleSheet.create({
   stack: { gap: space.lg },
