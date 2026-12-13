@@ -8,4 +8,4 @@ One line per work block. Times are local (CET), date 2026-12-13.
 | 16:16 | 16:38 | Design grill (DECISIONS.md), theme proposal, image choice, Expo SDK 58 scaffold, data, rules with tests, home screen running in the emulator |
 | 16:38 | 16:50 | Feedback round 1 (car picker, done list), drawer with fix, AI mechanic and car picker modes, haptics and close paths checked in the emulator |
 | 16:50 | 17:03 | Ideas for parts and distributors, kit + offers + past orders + timed delivery, drop-down car menu, sliding done list, resolve drawer (feedback rounds 2-3) |
-| 17:03 | 17:25 | Competitor comparison; quality pass (baseline, lint rules, named constants, DRY, dead code, logic out of the screen), emulator smoke test, defects logged |
+| 17:03 | 17:23 | Competitor comparison; quality pass (baseline, lint rules, named constants, DRY, dead code, logic out of the screen), emulator smoke test, defects logged |
