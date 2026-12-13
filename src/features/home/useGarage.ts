@@ -5,33 +5,40 @@ import { haptic } from '../../ui/haptics';
 
 const NONE_DONE: readonly string[] = [];
 
+export type FleetEntry = { car: Car; status: CarStatus };
+
 export type Garage = {
   car: Car;
   status: CarStatus;
   carIndex: number;
-  carCount: number;
+  /** Every car with done items applied, for the car picker. */
+  fleet: FleetEntry[];
   isDone: (itemId: string) => boolean;
-  switchCar: () => void;
+  selectCar: (index: number) => void;
   toggleDone: (itemId: string) => void;
 };
 
 /** Screen state: which car is shown and which items the driver marked done. In memory only. */
 export function useGarage(): Garage {
   const [carIndex, setCarIndex] = useState(0);
-  const [doneByCar, setDoneByCar] = useState<Record<string, string[]>>({});
+  const [doneByCar, setDoneByCar] = useState<Record<string, readonly string[]>>({});
 
-  const baseCar = cars[carIndex];
-  const doneIds = doneByCar[baseCar.id] ?? NONE_DONE;
-  const car = useMemo(() => withDone(baseCar, doneIds), [baseCar, doneIds]);
-  const status = useMemo(() => carStatus(car), [car]);
+  const fleet = useMemo(
+    () =>
+      cars.map((base) => {
+        const car = withDone(base, doneByCar[base.id] ?? NONE_DONE);
+        return { car, status: carStatus(car) };
+      }),
+    [doneByCar],
+  );
+  const { car, status } = fleet[carIndex];
+  const doneIds = doneByCar[car.id] ?? NONE_DONE;
 
-  const switchCar = () => {
-    const next = (carIndex + 1) % cars.length;
-    const nextCar = cars[next];
-    const nextLevel = carStatus(withDone(nextCar, doneByCar[nextCar.id] ?? NONE_DONE)).level;
+  const selectCar = (index: number) => {
+    if (index === carIndex) return;
     // One haptic per tap: a switch into "stop driving" warns instead of ticking.
-    haptic(nextLevel === 'stop' ? 'stopWarning' : 'carSwitch');
-    setCarIndex(next);
+    haptic(fleet[index].status.level === 'stop' ? 'stopWarning' : 'carSwitch');
+    setCarIndex(index);
   };
 
   const toggleDone = (itemId: string) => {
@@ -39,7 +46,7 @@ export function useGarage(): Garage {
     haptic(wasDone ? 'undo' : 'done');
     setDoneByCar({
       ...doneByCar,
-      [baseCar.id]: wasDone ? doneIds.filter((id) => id !== itemId) : [...doneIds, itemId],
+      [car.id]: wasDone ? doneIds.filter((id) => id !== itemId) : [...doneIds, itemId],
     });
   };
 
@@ -47,9 +54,9 @@ export function useGarage(): Garage {
     car,
     status,
     carIndex,
-    carCount: cars.length,
+    fleet,
     isDone: (itemId) => doneIds.includes(itemId),
-    switchCar,
+    selectCar,
     toggleDone,
   };
 }

@@ -18,6 +18,8 @@ STATUS: agreed in the design grill, 2026-12-13. Source of truth for the build.
 | D10 | The drawer image is one bundled photo with a free licence (Wikimedia Commons, CC0 or CC-BY). Source and licence in the README. | Looks like a real shop product; licence is clear. |
 | D11 | One screen, no router. Out of scope (go to "What I would do next"): profile, settings, add a car, monthly spend chart on home, real AI, persistence. | Small scope, polished. |
 | D12 | Structure: `src/data` (JSON and types), `src/domain` (pure rules: status, tip picker; unit tested), `src/theme` (one theme file), `src/ui` (shared components), `src/features/home`, `src/features/sheet`. | Data, logic and view are separate; a small feature can be added live in one folder. |
+| D14 | Car choice: tapping the car opens the drawer with a list of all cars, each with its own status. Replaces tap-to-cycle (user feedback: cycling does not scale to many cars). | Picks in one tap at any fleet size, and shows which car needs attention first. |
+| D15 | Done items move to their own "Zrobione" list under "Najbliższe", with "Cofnij". Rows fade in and out in 150 ms instead of the spring reorder (user feedback: the reorder took too long and distracted). | The urgent list stays stable; the change is quick and calm. |
 | D13 | No "Demo data" labels in the app. The README lists all placeholder content. | The user's ruling: the whole app is a demonstration. |
 
 ## Findings against the first idea

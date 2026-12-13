@@ -1,0 +1,85 @@
+import { Image } from 'expo-image';
+import { StyleSheet, View } from 'react-native';
+import type { Fix, Item } from '../../data';
+import { colors, motion, radius, space, status } from '../../theme';
+import { Appear } from '../../ui/Appear';
+import { Button } from '../../ui/Button';
+import { Text } from '../../ui/Text';
+import { CostBars } from './CostBars';
+
+const partPhoto = require('../../../assets/brake-pads.jpg');
+const DIFFICULTY = { 1: 'Łatwa', 2: 'Średnia', 3: 'Trudna' } as const;
+
+type Props = { item: Item; fix: Fix; tipIndex: number; onDone: () => void };
+
+/** "Fix it yourself": can I do it, what do I need, what will it cost, and the part that fits. */
+export function FixContent({ item, fix, tipIndex, onDone }: Props) {
+  return (
+    <View style={styles.stack}>
+      <Appear index={0} style={styles.gapSm}>
+        <Text variant="title" accessibilityRole="header">
+          {fix.title}
+        </Text>
+        <View style={styles.meta}>
+          <View style={styles.difficulty} accessible accessibilityLabel={`Trudność: ${DIFFICULTY[fix.difficulty]}`}>
+            {[1, 2, 3].map((n) => (
+              <View key={n} style={[styles.pip, n <= fix.difficulty && styles.pipOn]} />
+            ))}
+            <Text variant="label">{DIFFICULTY[fix.difficulty]}</Text>
+          </View>
+          <Text variant="label" color={colors.inkMuted}>
+            · ok. {fix.minutes} min
+          </Text>
+        </View>
+        <Text variant="label" color={colors.inkMuted}>
+          Narzędzia: {fix.tools.join(', ')}
+        </Text>
+      </Appear>
+
+      <Appear index={1} style={styles.tip}>
+        <Text variant="caption" color={colors.accentPressed}>
+          WSKAZÓWKA
+        </Text>
+        <Text variant="body">{fix.tips[tipIndex]}</Text>
+      </Appear>
+
+      {item.part && (
+        <Appear index={2} style={styles.part}>
+          <Image source={partPhoto} style={styles.photo} contentFit="cover" accessibilityLabel="Zdjęcie klocków hamulcowych" />
+          <View style={styles.partText}>
+            <Text variant="bodyStrong">{item.part.name}</Text>
+            <Text variant="title">
+              {item.part.priceMin}–{item.part.priceMax} zł
+            </Text>
+            <Text variant="label" color={status.ok.onLight}>
+              ✓ Pasuje do Twojego auta (VIN)
+            </Text>
+          </View>
+        </Appear>
+      )}
+
+      {item.costs && (
+        <Appear index={3}>
+          <CostBars costs={item.costs} delayMs={3 * motion.staggerMs + motion.enterMs} />
+        </Appear>
+      )}
+
+      <Appear index={4}>
+        <Button label="Oznacz jako wymienione" onPress={onDone} />
+      </Appear>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  stack: { gap: space.lg },
+  gapSm: { gap: space.sm },
+  meta: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.xs },
+  difficulty: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  pip: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.line },
+  pipOn: { backgroundColor: colors.accent },
+  tip: { backgroundColor: colors.accentTint, borderRadius: radius.card, padding: space.lg, gap: space.xs },
+  part: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
+  photo: { width: 104, height: 104, borderRadius: radius.card, backgroundColor: colors.page },
+  partText: { flex: 1, gap: space.xs },
+});

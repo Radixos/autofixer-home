@@ -5,15 +5,16 @@ import { colors, radius, space, touch } from '../../theme';
 import { CarGlyph } from '../../ui/CarGlyph';
 import { Text } from '../../ui/Text';
 
-type Props = { car: Car; index: number; count: number; onSwitch: () => void };
+type Props = { car: Car; carCount: number; onPress: () => void };
 
-export function CarSwitcher({ car, index, count, onSwitch }: Props) {
+/** The current car; a tap opens the list of all cars. */
+export function CarSwitcher({ car, carCount, onPress }: Props) {
   return (
     <Pressable
-      onPress={onSwitch}
+      onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${car.make} ${car.model}, ${car.year}, ${groupDigits(car.mileageKm)} km`}
-      accessibilityHint="Przełącza na następne auto"
+      accessibilityHint={`Otwiera listę Twoich aut (${carCount})`}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
       <View style={styles.glyph}>
@@ -28,13 +29,8 @@ export function CarSwitcher({ car, index, count, onSwitch }: Props) {
         </Text>
       </View>
       <View style={styles.switch}>
-        <View style={styles.dots}>
-          {Array.from({ length: count }, (_, i) => (
-            <View key={i} style={[styles.dot, i === index && styles.dotActive]} />
-          ))}
-        </View>
-        <Text variant="caption" color={colors.inkMuted}>
-          Zmień
+        <Text variant="label" color={colors.accentPressed}>
+          Zmień ▾
         </Text>
       </View>
     </Pressable>
@@ -60,8 +56,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   text: { flex: 1, gap: 2 },
-  switch: { alignItems: 'center', gap: space.xs, minWidth: touch },
-  dots: { flexDirection: 'row', gap: 4 },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.line },
-  dotActive: { backgroundColor: colors.accent, width: 16 },
+  switch: { minHeight: touch, justifyContent: 'center' },
 });
