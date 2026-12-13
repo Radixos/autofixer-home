@@ -68,6 +68,25 @@ export const motion = {
   enterMs: 260,
   enterRise: 12,
   ringSpring: { damping: 18, stiffness: 120 },
+  /** The car menu drops 12 px and grows from 90% height, out of its button. */
+  menuDrop: 12,
+  menuStartScale: 0.9,
+  menuBackdropOpacity: 0.25,
+  menuCloseMs: 180,
+  /** Cost bars grow one after another. */
+  barGrowMs: 520,
+  barStaggerMs: 80,
+  /** Pressed buttons squeeze slightly. */
+  pressScale: 0.96,
+  pressSpring: { damping: 18, stiffness: 400 },
+  /** Vertical movement before the drawer drag starts, so taps inside it stay taps. */
+  dragStartPx: 8,
+  /** Upward drag resistance: offset = -sqrt(distance) * factor. */
+  dragResistance: 2,
+  /** A row marked done slides to its new section. */
+  slideMs: 300,
+  /** Wait for the drawer to close before the list changes, so the slide is seen. */
+  doneAfterCloseMs: 250,
   /** Typing speed of the AI mechanic demo, words per second. */
   typingWordsPerSecond: 28,
   /** Reduced motion: short fades only. */

@@ -33,7 +33,7 @@ export function CarMenu({ open, top, fleet, selectedIndex, onSelect, onClose }: 
     } else if (mounted) {
       haptic('sheetClose');
       progress.set(
-        withTiming(0, { duration: reduceMotion ? motion.reducedMs : 180 }, (finished) => {
+        withTiming(0, { duration: reduceMotion ? motion.reducedMs : motion.menuCloseMs }, (finished) => {
           if (finished) scheduleOnRN(setMounted, false);
         }),
       );
@@ -51,10 +51,14 @@ export function CarMenu({ open, top, fleet, selectedIndex, onSelect, onClose }: 
     return () => sub.remove();
   }, [open, onClose]);
 
-  const backdrop = useAnimatedStyle(() => ({ opacity: progress.value * 0.25 }));
+  const backdrop = useAnimatedStyle(() => ({ opacity: progress.value * motion.menuBackdropOpacity }));
   const panel = useAnimatedStyle(() => ({
+    // The panel is fully opaque by two thirds of the way, so text never looks washed out.
     opacity: Math.min(1, progress.value * 1.5),
-    transform: [{ translateY: (1 - progress.value) * -12 }, { scaleY: 0.9 + 0.1 * progress.value }],
+    transform: [
+      { translateY: (1 - progress.value) * -motion.menuDrop },
+      { scaleY: motion.menuStartScale + (1 - motion.menuStartScale) * progress.value },
+    ],
   }));
 
   if (!mounted) return null;

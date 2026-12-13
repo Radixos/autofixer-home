@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-import { colors, radius, space, touch } from '../theme';
+import { colors, motion, radius, space, touch } from '../theme';
 import { Text } from './Text';
 
 type Variant = 'primary' | 'quiet' | 'chip';
@@ -16,8 +16,6 @@ type Props = {
   /** Overrides the variant colours, e.g. for the "done" pill. */
   tone?: { background: string; text: string };
 };
-
-const PRESS_SPRING = { damping: 18, stiffness: 400 };
 
 const variants: Record<Variant, { background: string; pressed: string; text: string }> = {
   primary: { background: colors.accent, pressed: colors.accentPressed, text: colors.onAccent },
@@ -37,8 +35,8 @@ export function Button({ label, onPress, variant = 'primary', icon, accessibilit
       accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
       onPress={onPress}
-      onPressIn={() => scale.set(withSpring(0.96, PRESS_SPRING))}
-      onPressOut={() => scale.set(withSpring(1, PRESS_SPRING))}
+      onPressIn={() => scale.set(withSpring(motion.pressScale, motion.pressSpring))}
+      onPressOut={() => scale.set(withSpring(1, motion.pressSpring))}
       style={style}
     >
       {({ pressed }) => (

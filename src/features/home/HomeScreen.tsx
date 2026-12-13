@@ -31,8 +31,7 @@ type SheetMode =
 type SheetRequest = SheetMode & { key: number };
 
 /** Rows share one parent, so a row marked done slides into the done list instead of jumping. */
-const SLIDE = LinearTransition.duration(300).easing(Easing.out(Easing.cubic));
-const DONE_AFTER_CLOSE_MS = 250;
+const SLIDE = LinearTransition.duration(motion.slideMs).easing(Easing.out(Easing.cubic));
 const FADE = { entering: FadeIn.duration(motion.reducedMs), exiting: FadeOut.duration(motion.reducedMs) };
 
 export function HomeScreen() {
@@ -57,7 +56,7 @@ export function HomeScreen() {
   /** Close first, then change the list, so the driver sees the row slide into place. */
   const toggleDoneAfterClose = (itemId: string) => {
     closeSheet();
-    setTimeout(() => garage.toggleDone(itemId), DONE_AFTER_CLOSE_MS);
+    setTimeout(() => garage.toggleDone(itemId), motion.doneAfterCloseMs);
   };
 
   const openFix = (item: Item) => {

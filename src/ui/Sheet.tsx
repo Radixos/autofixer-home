@@ -72,11 +72,11 @@ export function Sheet({ open, onRequestClose, accessibilityLabel, children }: Pr
   }, [open, onRequestClose]);
 
   const pan = usePanGesture({
-    activeOffsetY: [-8, 8],
+    activeOffsetY: [-motion.dragStartPx, motion.dragStartPx],
     onUpdate: (e) => {
       'worklet';
       // Dragging up meets growing resistance; dragging down follows the finger 1:1.
-      offset.set(e.translationY < 0 ? -Math.sqrt(-e.translationY) * 2 : e.translationY);
+      offset.set(e.translationY < 0 ? -Math.sqrt(-e.translationY) * motion.dragResistance : e.translationY);
       const past = e.translationY > panelHeight.value * motion.closeDistance;
       if (past !== pastThreshold.value) {
         pastThreshold.set(past);
@@ -129,6 +129,9 @@ export function Sheet({ open, onRequestClose, accessibilityLabel, children }: Pr
   );
 }
 
+/** The panel overshoots a little when it springs open; this much extra panel below the screen hides the gap. */
+const OVERSHOOT_PAD = 40;
+
 const styles = StyleSheet.create({
   backdrop: { ...StyleSheet.absoluteFill, backgroundColor: colors.backdrop },
   panel: {
@@ -141,9 +144,8 @@ const styles = StyleSheet.create({
     borderTopRightRadius: radius.sheet,
     paddingHorizontal: space.xl,
     paddingTop: space.md,
-    // The panel overshoots a little when it springs open; this fills the gap below it.
-    marginBottom: -40,
-    borderBottomWidth: 40,
+    marginBottom: -OVERSHOOT_PAD,
+    borderBottomWidth: OVERSHOOT_PAD,
     borderBottomColor: colors.card,
   },
   grabber: {

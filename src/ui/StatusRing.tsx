@@ -17,6 +17,8 @@ type Props = {
 };
 
 const STROKE = 10;
+/** A sliver stays visible at 0, so an empty ring still reads as a gauge. */
+const MIN_ARC = 0.02;
 
 /** A gauge of how much life the most urgent item has left. Springs to each new value. */
 export function StatusRing({ progress, color, value, caption, size = 132 }: Props) {
@@ -25,8 +27,7 @@ export function StatusRing({ progress, color, value, caption, size = 132 }: Prop
   const shown = useSharedValue(0);
 
   useEffect(() => {
-    // A sliver stays visible at 0, so an empty ring still reads as a gauge.
-    shown.set(withSpring(Math.max(progress, 0.02), motion.ringSpring));
+    shown.set(withSpring(Math.max(progress, MIN_ARC), motion.ringSpring));
   }, [progress, shown]);
 
   const arc = useAnimatedProps(() => ({ strokeDashoffset: circumference * (1 - shown.value) }));

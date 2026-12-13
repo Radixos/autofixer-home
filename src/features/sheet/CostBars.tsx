@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming, Easing } from 'react-native-reanimated';
 import type { CostComparison } from '../../data/types';
 import { groupDigits } from '../../domain/copy';
-import { colors, radius, space, status } from '../../theme';
+import { colors, motion, radius, space, status } from '../../theme';
 import { Text } from '../../ui/Text';
 
 type Props = { costs: CostComparison; diy: number; delayMs: number };
@@ -11,7 +11,7 @@ type Props = { costs: CostComparison; diy: number; delayMs: number };
 function Bar({ label, value, max, color, delayMs }: { label: string; value: number; max: number; color: string; delayMs: number }) {
   const grow = useSharedValue(0);
   useEffect(() => {
-    grow.set(withDelay(delayMs, withTiming(value / max, { duration: 520, easing: Easing.out(Easing.cubic) })));
+    grow.set(withDelay(delayMs, withTiming(value / max, { duration: motion.barGrowMs, easing: Easing.out(Easing.cubic) })));
   }, [grow, value, max, delayMs]);
   const fill = useAnimatedStyle(() => ({ width: `${grow.value * 100}%` }));
 
@@ -43,8 +43,8 @@ export function CostBars({ costs, diy, delayMs }: Props) {
         </Text>
       </View>
       <Bar label="ASO" value={costs.dealer} max={max} color={colors.line} delayMs={delayMs} />
-      <Bar label="Warsztat" value={costs.independent} max={max} color={colors.line} delayMs={delayMs + 80} />
-      <Bar label="Ty" value={diy} max={max} color={colors.accent} delayMs={delayMs + 160} />
+      <Bar label="Warsztat" value={costs.independent} max={max} color={colors.line} delayMs={delayMs + motion.barStaggerMs} />
+      <Bar label="Ty" value={diy} max={max} color={colors.accent} delayMs={delayMs + 2 * motion.barStaggerMs} />
     </View>
   );
 }
