@@ -18,10 +18,10 @@ export function LifeBar({ view, color, delayMs }: Props) {
   const remaining = describeRemaining(view.remaining);
 
   return (
-    <View style={styles.wrap} accessible accessibilityLabel={`Zostało ${Math.round(view.lifeLeft * 100)}% okresu: ${remaining}`}>
+    <View style={styles.wrap} accessible accessibilityLabel={`Do terminu zostało ${Math.round(view.lifeLeft * 100)}%: ${remaining}`}>
       <View style={styles.head}>
         <Text variant="label" color={colors.inkMuted}>
-          Zostało z okresu
+          Do terminu zostało
         </Text>
         <Text variant="label">{Math.round(view.lifeLeft * 100)}%</Text>
       </View>

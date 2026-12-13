@@ -90,13 +90,14 @@ export function Sheet({ open, onRequestClose, accessibilityLabel, children }: Pr
     const shouldClose =
       e.translationY > panelHeight.value * motion.closeDistance || e.velocityY > motion.closeVelocity;
     if (shouldClose) {
-      releaseVelocity.set(e.velocityY);
+      releaseVelocity.set(Math.max(0, e.velocityY));
       scheduleOnRN(onRequestClose);
     } else animateTo(0, false, e.velocityY);
   };
   const dragStart: [number, number] = [-motion.dragStartPx, motion.dragStartPx];
   const panPanel = usePanGesture({ enabled: !overflows, activeOffsetY: dragStart, onUpdate, onDeactivate });
-  const panTopBar = usePanGesture({ activeOffsetY: dragStart, onUpdate, onDeactivate });
+  // Only one of the two is live at a time, so a drag never runs the handlers twice.
+  const panTopBar = usePanGesture({ enabled: overflows, activeOffsetY: dragStart, onUpdate, onDeactivate });
 
   const panelStyle = useAnimatedStyle(() => ({ transform: [{ translateY: offset.value }] }));
   const backdropStyle = useAnimatedStyle(() => ({
@@ -111,8 +112,9 @@ export function Sheet({ open, onRequestClose, accessibilityLabel, children }: Pr
         <Pressable
           style={StyleSheet.absoluteFill}
           onPress={onRequestClose}
-          accessibilityRole="button"
-          accessibilityLabel="Zamknij panel"
+          // The visible × is the screen-reader way to close; the backdrop would be a second stop for the same action.
+          accessibilityElementsHidden
+          importantForAccessibility="no"
         />
       </Animated.View>
       <GestureDetector gesture={panPanel}>

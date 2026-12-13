@@ -103,8 +103,8 @@ export function PartsContent({ car, part, remaining, inCart, onBack, onAddToCart
               {owned && (
                 <Text variant="caption" color={colors.accentPressed}>
                   {included
-                    ? `Dodane, choć masz z zamówienia z ${formatDate(owned.orderDate)}. Dotknij, by usunąć.`
-                    : `Masz z zamówienia z ${formatDate(owned.orderDate)}, więc pomijam. Brakuje? Dotknij, by dodać.`}
+                    ? `Dodane, choć zamówione ${formatDate(owned.orderDate)}. Dotknij, by usunąć.`
+                    : `Zamówione ${formatDate(owned.orderDate)}, więc pominięte. Brakuje? Dotknij, by dodać.`}
                 </Text>
               )}
             </View>
@@ -116,7 +116,7 @@ export function PartsContent({ car, part, remaining, inCart, onBack, onAddToCart
       </Appear>
 
       <Appear index={3} style={[styles.delivery, { backgroundColor: plan.arrivesInTime ? status.ok.tint : status.soon.tint }]}>
-        <Text variant="label" color={plan.arrivesInTime ? status.ok.onLight : status.soon.onLight}>
+        <Text variant="label" color={plan.arrivesInTime ? status.ok.onLight : status.soon.onLight} accessibilityLabel={describeDelivery(plan)}>
           {plan.arrivesInTime ? '✓ ' : '! '}
           {describeDelivery(plan)}
         </Text>

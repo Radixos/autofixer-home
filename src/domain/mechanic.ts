@@ -23,7 +23,7 @@ export function answerFor(question: Question, car: Car, views: readonly ItemView
       text:
         'Nie mam jeszcze dość danych, żeby odpowiedzieć na to pewnie, a nie chcę zgadywać. ' +
         'Napisz, kiedy to się dzieje, przy jakiej prędkości i od kiedy. ' +
-        'Jeśli objaw dotyczy hamulców albo układu kierowniczego, do czasu sprawdzenia jedź ostrożnie.',
+        'Jeśli objaw dotyczy hamulców albo układu kierowniczego, nie jedź do czasu sprawdzenia.',
       sources: [],
       confidence: 'niska',
     };
