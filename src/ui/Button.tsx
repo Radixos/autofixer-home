@@ -37,8 +37,8 @@ export function Button({ label, onPress, variant = 'primary', icon, accessibilit
       accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
       onPress={onPress}
-      onPressIn={() => (scale.value = withSpring(0.96, PRESS_SPRING))}
-      onPressOut={() => (scale.value = withSpring(1, PRESS_SPRING))}
+      onPressIn={() => scale.set(withSpring(0.96, PRESS_SPRING))}
+      onPressOut={() => scale.set(withSpring(1, PRESS_SPRING))}
       style={style}
     >
       {({ pressed }) => (

@@ -26,7 +26,7 @@ export function StatusRing({ progress, color, value, caption, size = 132 }: Prop
 
   useEffect(() => {
     // A sliver stays visible at 0, so an empty ring still reads as a gauge.
-    shown.value = withSpring(Math.max(progress, 0.02), motion.ringSpring);
+    shown.set(withSpring(Math.max(progress, 0.02), motion.ringSpring));
   }, [progress, shown]);
 
   const arc = useAnimatedProps(() => ({ strokeDashoffset: circumference * (1 - shown.value) }));

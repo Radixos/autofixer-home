@@ -23,18 +23,20 @@ type Props = {
 export function CarMenu({ open, top, fleet, selectedIndex, onSelect, onClose }: Props) {
   const reduceMotion = useReducedMotion();
   const [mounted, setMounted] = useState(open);
+  if (open && !mounted) setMounted(true);
   const progress = useSharedValue(0);
 
   useEffect(() => {
     if (open) {
-      setMounted(true);
       haptic('sheetOpen');
-      progress.value = reduceMotion ? withTiming(1, { duration: motion.reducedMs }) : withSpring(1, motion.sheetOpen);
+      progress.set(reduceMotion ? withTiming(1, { duration: motion.reducedMs }) : withSpring(1, motion.sheetOpen));
     } else if (mounted) {
       haptic('sheetClose');
-      progress.value = withTiming(0, { duration: reduceMotion ? motion.reducedMs : 180 }, (finished) => {
-        if (finished) scheduleOnRN(setMounted, false);
-      });
+      progress.set(
+        withTiming(0, { duration: reduceMotion ? motion.reducedMs : 180 }, (finished) => {
+          if (finished) scheduleOnRN(setMounted, false);
+        }),
+      );
     }
     // Runs on open changes only; progress is a stable shared value.
     // eslint-disable-next-line react-hooks/exhaustive-deps

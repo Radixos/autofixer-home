@@ -11,7 +11,7 @@ type Props = { costs: CostComparison; diy: number; delayMs: number };
 function Bar({ label, value, max, color, delayMs }: { label: string; value: number; max: number; color: string; delayMs: number }) {
   const grow = useSharedValue(0);
   useEffect(() => {
-    grow.value = withDelay(delayMs, withTiming(value / max, { duration: 520, easing: Easing.out(Easing.cubic) }));
+    grow.set(withDelay(delayMs, withTiming(value / max, { duration: 520, easing: Easing.out(Easing.cubic) })));
   }, [grow, value, max, delayMs]);
   const fill = useAnimatedStyle(() => ({ width: `${grow.value * 100}%` }));
 

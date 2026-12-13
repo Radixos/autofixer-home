@@ -32,6 +32,7 @@ export function Sheet({ open, onRequestClose, accessibilityLabel, children }: Pr
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
   const [mounted, setMounted] = useState(open);
+  if (open && !mounted) setMounted(true);
   const panelHeight = useSharedValue(screenHeight);
   const offset = useSharedValue(screenHeight);
   const pastThreshold = useSharedValue(false);
@@ -43,15 +44,14 @@ export function Sheet({ open, onRequestClose, accessibilityLabel, children }: Pr
       if (closing && finished) scheduleOnRN(setMounted, false);
     };
     if (reduceMotion) {
-      offset.value = withTiming(target, { duration: motion.reducedMs }, done);
+      offset.set(withTiming(target, { duration: motion.reducedMs }, done));
     } else {
-      offset.value = withSpring(target, { ...(closing ? motion.sheetClose : motion.sheetOpen), velocity }, done);
+      offset.set(withSpring(target, { ...(closing ? motion.sheetClose : motion.sheetOpen), velocity }, done));
     }
   };
 
   useEffect(() => {
     if (open) {
-      setMounted(true);
       haptic('sheetOpen');
       animateTo(0, false);
     } else if (mounted) {
@@ -76,16 +76,16 @@ export function Sheet({ open, onRequestClose, accessibilityLabel, children }: Pr
     onUpdate: (e) => {
       'worklet';
       // Dragging up meets growing resistance; dragging down follows the finger 1:1.
-      offset.value = e.translationY < 0 ? -Math.sqrt(-e.translationY) * 2 : e.translationY;
+      offset.set(e.translationY < 0 ? -Math.sqrt(-e.translationY) * 2 : e.translationY);
       const past = e.translationY > panelHeight.value * motion.closeDistance;
       if (past !== pastThreshold.value) {
-        pastThreshold.value = past;
+        pastThreshold.set(past);
         if (past) scheduleOnRN(haptic, 'sheetDetent');
       }
     },
     onDeactivate: (e) => {
       'worklet';
-      pastThreshold.value = false;
+      pastThreshold.set(false);
       const shouldClose =
         e.translationY > panelHeight.value * motion.closeDistance || e.velocityY > motion.closeVelocity;
       if (shouldClose) scheduleOnRN(onRequestClose);
@@ -114,7 +114,7 @@ export function Sheet({ open, onRequestClose, accessibilityLabel, children }: Pr
         <Animated.View
           accessibilityViewIsModal
           accessibilityLabel={accessibilityLabel}
-          onLayout={(e) => (panelHeight.value = e.nativeEvent.layout.height)}
+          onLayout={(e) => panelHeight.set(e.nativeEvent.layout.height)}
           style={[
             styles.panel,
             { maxHeight: screenHeight - insets.top - space.xl, paddingBottom: insets.bottom + space.lg },
