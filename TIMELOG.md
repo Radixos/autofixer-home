@@ -7,4 +7,4 @@ One line per work block. Times are local (CET), date 2026-12-13.
 | 16:08 | 16:16 | Tool and export check, research with 4 parallel agents (Expo docs, competitors, drivers, Autofixer), ranked ideas, plan approved |
 | 16:16 | 16:38 | Design grill (DECISIONS.md), theme proposal, image choice, Expo SDK 58 scaffold, data, rules with tests, home screen running in the emulator |
 | 16:38 | 16:50 | Feedback round 1 (car picker, done list), drawer with fix, AI mechanic and car picker modes, haptics and close paths checked in the emulator |
-| 16:50 | 17:05 | Ideas for parts and distributors, kit + offers + past orders + timed delivery, drop-down car menu, sliding done list, resolve drawer (feedback rounds 2-3) |
+| 16:50 | 17:03 | Ideas for parts and distributors, kit + offers + past orders + timed delivery, drop-down car menu, sliding done list, resolve drawer (feedback rounds 2-3) |
