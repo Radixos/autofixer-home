@@ -126,7 +126,7 @@ Na końcu trzech świeżych recenzentów (standardy kodu, zgodność z mailem, U
 
 ## Czas
 
-Ok. 1 h 40 min do wersji finalnej kodu (13.12.2026, 16:08–17:49). Przeglądy, poprawki po nich, README, test czystego klonu, nagranie i eksport zajęły kolejne ok. 35 min (do 18:25). Rzeczywiste godziny bez zaokrąglania są w [TIMELOG.md](TIMELOG.md).
+Ok. 1 h 40 min do wersji finalnej kodu (13.12.2026, 16:08–17:49). Przeglądy, poprawki po nich, README, test czystego klonu, nagranie i eksport zajęły kolejne ok. 30 min (do 18:18). Rzeczywiste godziny bez zaokrąglania są w [TIMELOG.md](TIMELOG.md).
 
 ## Co zrobiłbym dalej
 
