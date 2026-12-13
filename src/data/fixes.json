@@ -1,0 +1,18 @@
+[
+  {
+    "id": "brake-pads-front",
+    "title": "Wymiana przednich klocków",
+    "difficulty": 2,
+    "minutes": 60,
+    "tools": ["Podnośnik i kobyłki", "Klucze 13 i 15", "Ściskacz tłoczka", "Klucz dynamometryczny"],
+    "tips": [
+      "Zanim wciśniesz tłoczek, odkręć korek zbiornika płynu hamulcowego, żeby płyn nie wypłynął.",
+      "Wymieniaj klocki zawsze parami na całej osi, nawet jeśli tylko jeden jest zużyty.",
+      "Po wymianie kilka razy wciśnij pedał hamulca, zanim ruszysz. Tłoczek musi wrócić na miejsce.",
+      "Przez pierwsze 200 km hamuj łagodnie. Nowe klocki muszą się dotrzeć do tarczy.",
+      "Zmierz grubość tarczy suwmiarką. Jeśli jest poniżej minimum z obudowy, wymień tarcze razem z klockami.",
+      "Śruby jarzma dokręć kluczem dynamometrycznym z momentem z instrukcji, nie na wyczucie.",
+      "Posmaruj prowadnice jarzma smarem do hamulców, ale nigdy powierzchni ciernej klocka."
+    ]
+  }
+]

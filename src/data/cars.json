@@ -1,0 +1,209 @@
+[
+  {
+    "id": "octavia",
+    "make": "Škoda",
+    "model": "Octavia III 1.6 TDI",
+    "year": 2016,
+    "mileageKm": 148300,
+    "asOf": "2026-12-13",
+    "items": [
+      {
+        "id": "pads-front",
+        "title": "Klocki hamulcowe (przód)",
+        "shortTitle": "klocki",
+        "risk": "safety",
+        "due": {
+          "unit": "km",
+          "atKm": 149500,
+          "warnKm": 1500,
+          "intervalKm": 40000
+        },
+        "fixId": "brake-pads-front",
+        "part": {
+          "name": "Klocki hamulcowe przód, komplet 4 szt.",
+          "priceMin": 119,
+          "priceMax": 189
+        },
+        "costs": {
+          "dealer": 640,
+          "independent": 390,
+          "diy": 149
+        }
+      },
+      {
+        "id": "oil",
+        "title": "Wymiana oleju i filtra",
+        "shortTitle": "olej",
+        "risk": "comfort",
+        "due": {
+          "unit": "km",
+          "atKm": 155000,
+          "warnKm": 1500,
+          "intervalKm": 15000
+        }
+      },
+      {
+        "id": "oc",
+        "title": "Ubezpieczenie OC",
+        "shortTitle": "OC",
+        "risk": "legal",
+        "due": {
+          "unit": "date",
+          "on": "2027-02-20",
+          "warnDays": 30,
+          "intervalDays": 365
+        }
+      },
+      {
+        "id": "inspection",
+        "title": "Przegląd techniczny",
+        "shortTitle": "przegląd",
+        "risk": "legal",
+        "due": {
+          "unit": "date",
+          "on": "2027-04-02",
+          "warnDays": 30,
+          "intervalDays": 365
+        }
+      }
+    ],
+    "mechanic": [
+      {
+        "id": "squeal",
+        "label": "Piszczy przy hamowaniu",
+        "answer": "Przednie klocki: {{remaining:pads-front}} według przebiegu. Pisk przy hamowaniu to najczęściej czujnik zużycia, który ociera o tarczę, więc to najbardziej prawdopodobna przyczyna. Jeśli pisk słychać tylko rano przy wilgoci i znika po kilku hamowaniach, to zwykle nalot na tarczach i nic groźnego.",
+        "sources": [
+          "Przebieg i historia serwisowa auta",
+          "Interwał wymiany z katalogu części (VIN)"
+        ],
+        "confidence": "wysoka",
+        "itemId": "pads-front"
+      },
+      {
+        "id": "winter",
+        "label": "Co sprawdzić przed mrozami?",
+        "answer": "Najpierw akumulator: w 10-letnim dieslu to najczęstsza przyczyna porannych kłopotów z odpaleniem. Do tego zimowy płyn do spryskiwaczy i wycieraczki. Przy okazji przednie klocki: {{remaining:pads-front}}.",
+        "sources": [
+          "Rok produkcji i silnik auta",
+          "Typowe usterki tego modelu"
+        ],
+        "confidence": "średnia"
+      },
+      {
+        "id": "inspection",
+        "label": "Kiedy mam przegląd?",
+        "answer": "Przegląd techniczny: {{remaining:inspection}}. Badanie auta osobowego kosztuje 149 zł. Ubezpieczenie OC: {{remaining:oc}}.",
+        "sources": [
+          "Dane auta",
+          "Stawki badań technicznych (gov.pl)"
+        ],
+        "confidence": "wysoka",
+        "itemId": "inspection"
+      }
+    ]
+  },
+  {
+    "id": "yaris",
+    "make": "Toyota",
+    "model": "Yaris II 1.3",
+    "year": 2011,
+    "mileageKm": 211800,
+    "asOf": "2026-12-13",
+    "items": [
+      {
+        "id": "pads-front",
+        "title": "Klocki hamulcowe (przód)",
+        "shortTitle": "klocki",
+        "risk": "safety",
+        "due": {
+          "unit": "km",
+          "atKm": 211500,
+          "warnKm": 1500,
+          "intervalKm": 40000
+        },
+        "fixId": "brake-pads-front",
+        "part": {
+          "name": "Klocki hamulcowe przód, komplet 4 szt.",
+          "priceMin": 89,
+          "priceMax": 159
+        },
+        "costs": {
+          "dealer": 520,
+          "independent": 320,
+          "diy": 119
+        }
+      },
+      {
+        "id": "tyres",
+        "title": "Opony zimowe",
+        "shortTitle": "opony",
+        "risk": "comfort",
+        "due": {
+          "unit": "date",
+          "on": "2026-11-30",
+          "warnDays": 14,
+          "intervalDays": 182
+        }
+      },
+      {
+        "id": "inspection",
+        "title": "Przegląd techniczny",
+        "shortTitle": "przegląd",
+        "risk": "legal",
+        "due": {
+          "unit": "date",
+          "on": "2027-01-05",
+          "warnDays": 30,
+          "intervalDays": 365
+        }
+      },
+      {
+        "id": "oc",
+        "title": "Ubezpieczenie OC",
+        "shortTitle": "OC",
+        "risk": "legal",
+        "due": {
+          "unit": "date",
+          "on": "2027-06-30",
+          "warnDays": 30,
+          "intervalDays": 365
+        }
+      }
+    ],
+    "mechanic": [
+      {
+        "id": "squeal",
+        "label": "Piszczy przy hamowaniu",
+        "answer": "Przednie klocki: {{remaining:pads-front}}. Metaliczny pisk to najpewniej płytka klocka, która trze o tarczę. Nie odkładaj tego: hamowanie jest słabsze, a tarcze niszczą się z każdym kilometrem. Wymiana zajmie około godziny.",
+        "sources": [
+          "Przebieg i historia serwisowa auta",
+          "Interwał wymiany z katalogu części (VIN)"
+        ],
+        "confidence": "wysoka",
+        "itemId": "pads-front"
+      },
+      {
+        "id": "winter",
+        "label": "Co sprawdzić przed mrozami?",
+        "answer": "Opony zimowe: {{remaining:tyres}}. W Polsce nie ma obowiązku, ale poniżej 7°C letnia opona hamuje wyraźnie dłużej. Najpierw jednak klocki: {{remaining:pads-front}}.",
+        "sources": [
+          "Dane auta",
+          "Zalecenia producentów opon"
+        ],
+        "confidence": "wysoka",
+        "itemId": "pads-front"
+      },
+      {
+        "id": "inspection",
+        "label": "Kiedy mam przegląd?",
+        "answer": "Przegląd techniczny: {{remaining:inspection}}. Badanie auta osobowego kosztuje 149 zł. Przed przeglądem sprawdź klocki ({{remaining:pads-front}}), bo diagnosta zmierzy skuteczność hamulców.",
+        "sources": [
+          "Dane auta",
+          "Stawki badań technicznych (gov.pl)"
+        ],
+        "confidence": "wysoka",
+        "itemId": "inspection"
+      }
+    ]
+  }
+]

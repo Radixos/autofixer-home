@@ -1,0 +1,8 @@
+# Time log
+
+One line per work block. Times are local (CET), date 2026-12-13.
+
+| Start | Stop | Work |
+|-------|------|------|
+| 16:08 | 16:16 | Tool and export check, research with 4 parallel agents (Expo docs, competitors, drivers, Autofixer), ranked ideas, plan approved |
+| 16:16 | 16:38 | Design grill (DECISIONS.md), theme proposal, image choice, Expo SDK 58 scaffold, data, rules with tests, home screen running in the emulator |
