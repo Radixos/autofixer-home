@@ -1,0 +1,16 @@
+# Ideas log (out of scope for this demo)
+
+Source for the README section "Co zrobiłbym dalej". One line per idea.
+
+- STATUS: open | Shop entry without a problem on screen (header "Sklep", car pre-selected). Deferred by the user, 2026-12-13.
+- STATUS: open | Profile with log-out, settings, manage cars (add by VIN or the 3-step selector, remove).
+- STATUS: open | Monthly spend chart on home: what I spent vs. what a workshop would charge.
+- STATUS: open | Real AI mechanic: an agent with tools (car data, VIN catalogue, order history), evals for accuracy, asks follow-up questions before answering.
+- STATUS: open | Persistence of done items and cart (local storage, then the .NET backend).
+- STATUS: open | Workshop fallback: send the part to a partner workshop at a fixed labour price.
+- STATUS: open | Order status on home ("Klocki w drodze"), then open the guide on delivery.
+- STATUS: open | Service history filled from past orders, so wear predictions improve without typing.
+- STATUS: open | Returns from the item (14 days).
+- STATUS: open | Seasonal suggestions from car age and weather (battery, wipers, tyres at 7°C).
+- STATUS: open | Scroll inside the drawer for very large system fonts.
+- STATUS: open | Guides for more jobs (oil, tyres) and deadline helpers (OC offers, booking the technical check).
