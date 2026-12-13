@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { colors, motion, radius, space, touch } from '../theme';
@@ -10,7 +9,6 @@ type Props = {
   label: string;
   onPress: () => void;
   variant?: Variant;
-  icon?: ReactNode;
   accessibilityHint?: string;
   style?: StyleProp<ViewStyle>;
   /** Overrides the variant colours, e.g. for the "done" pill. */
@@ -24,7 +22,7 @@ const variants: Record<Variant, { background: string; pressed: string; text: str
 };
 
 /** Pressable with a small spring squeeze, so every tap gives visible feedback. */
-export function Button({ label, onPress, variant = 'primary', icon, accessibilityHint, style, tone }: Props) {
+export function Button({ label, onPress, variant = 'primary', accessibilityHint, style, tone }: Props) {
   const scale = useSharedValue(1);
   const animated = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
   const look = variants[variant];
@@ -48,7 +46,6 @@ export function Button({ label, onPress, variant = 'primary', icon, accessibilit
             animated,
           ]}
         >
-          {icon}
           <Text variant={variant === 'primary' ? 'button' : 'label'} color={tone?.text ?? look.text}>
             {label}
           </Text>

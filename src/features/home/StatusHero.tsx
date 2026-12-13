@@ -31,7 +31,7 @@ export function StatusHero({ status, onResolve }: Props) {
         />
         {/* Keyed by the sentence, so a new state fades in instead of jumping. */}
         <Animated.View key={headline + detail} entering={FadeIn.duration(motion.enterMs)} style={styles.words}>
-          <View style={[styles.pill, { backgroundColor: tone.onNavy }]}>
+          <View style={[styles.pill, { backgroundColor: tone.onNavy }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             <Text variant="label" color={colors.navy}>
               {ICON[status.level]}
             </Text>

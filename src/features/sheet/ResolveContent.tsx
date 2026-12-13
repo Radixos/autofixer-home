@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { Fix } from '../../data';
-import { describeDue } from '../../domain/copy';
+import { describeDue, RISK_LABEL } from '../../domain/copy';
 import { cheapestOffer, diySaving } from '../../domain/kit';
 import { levelOf, type ItemView } from '../../domain/status';
 import { colors, radius, space, status as statusColors, touch } from '../../theme';
@@ -18,12 +18,6 @@ type Props = {
   onAsk?: () => void;
   onToggleDone: () => void;
 };
-
-const RISK = {
-  safety: 'Dotyczy bezpieczeństwa.',
-  legal: 'Wymóg prawny: po terminie grozi kara.',
-  comfort: 'Bez kary i bez zagrożenia, ale warto nie zwlekać.',
-} as const;
 
 /** Every way to resolve one item, in one place: fix it, buy the parts, ask, or mark it done. */
 export function ResolveContent({ view, fix, done, onFix, onParts, onAsk, onToggleDone }: Props) {
@@ -71,7 +65,7 @@ export function ResolveContent({ view, fix, done, onFix, onParts, onAsk, onToggl
         </Text>
         {!done && (
           <Text variant="label" color={colors.inkMuted}>
-            {RISK[item.risk]}
+            {RISK_LABEL[item.risk]}
           </Text>
         )}
       </Appear>

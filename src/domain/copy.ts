@@ -61,6 +61,14 @@ export function ringValue(remaining: Remaining): string {
   return remaining.unit === 'km' ? formatKm(remaining.value) : formatDays(Math.abs(remaining.value));
 }
 
+export const DIFFICULTY_LABEL = { 1: 'Łatwa', 2: 'Średnia', 3: 'Trudna' } as const;
+
+export const RISK_LABEL = {
+  safety: 'Dotyczy bezpieczeństwa.',
+  legal: 'Wymóg prawny: po terminie grozi kara.',
+  comfort: 'Bez kary i bez zagrożenia, ale warto nie zwlekać.',
+} as const;
+
 export type Summary = { headline: string; detail: string };
 
 export function summarize(status: CarStatus): Summary {

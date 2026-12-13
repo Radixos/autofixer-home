@@ -5,11 +5,11 @@ import { colors, motion, radius, space, status } from '../../theme';
 import { Appear } from '../../ui/Appear';
 import { Button } from '../../ui/Button';
 import { Text } from '../../ui/Text';
+import { DIFFICULTY_LABEL } from '../../domain/copy';
 import { priceRange } from '../../domain/kit';
 import { CostBars } from './CostBars';
 
 const partPhoto = require('../../../assets/brake-pads.jpg');
-const DIFFICULTY = { 1: 'Łatwa', 2: 'Średnia', 3: 'Trudna' } as const;
 
 type Props = { item: Item; fix: Fix; tipIndex: number; onChooseParts: () => void; onDone: () => void };
 
@@ -23,11 +23,11 @@ export function FixContent({ item, fix, tipIndex, onChooseParts, onDone }: Props
           {fix.title}
         </Text>
         <View style={styles.meta}>
-          <View style={styles.difficulty} accessible accessibilityLabel={`Trudność: ${DIFFICULTY[fix.difficulty]}`}>
+          <View style={styles.difficulty} accessible accessibilityLabel={`Trudność: ${DIFFICULTY_LABEL[fix.difficulty]}`}>
             {[1, 2, 3].map((n) => (
               <View key={n} style={[styles.pip, n <= fix.difficulty && styles.pipOn]} />
             ))}
-            <Text variant="label">{DIFFICULTY[fix.difficulty]}</Text>
+            <Text variant="label">{DIFFICULTY_LABEL[fix.difficulty]}</Text>
           </View>
           <Text variant="label" color={colors.inkMuted}>
             · ok. {fix.minutes} min
