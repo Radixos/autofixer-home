@@ -34,7 +34,7 @@ export function formatDate(iso: string): string {
   return `${day} ${MONTHS_GENITIVE[month - 1]} ${year}`;
 }
 
-function days(n: number): string {
+export function formatDays(n: number): string {
   return `${n} ${plural(n, 'dzień', 'dni', 'dni')}`;
 }
 
@@ -45,9 +45,9 @@ export function describeRemaining(remaining: Remaining): string {
     if (value <= 0) return value === 0 ? 'limit właśnie minął' : `${formatKm(value)} po limicie`;
     return `jeszcze ok. ${formatKm(value)}`;
   }
-  if (value < 0) return `${days(-value)} po terminie`;
+  if (value < 0) return `${formatDays(-value)} po terminie`;
   if (value === 0) return 'termin mija dziś';
-  return `za ${days(value)}`;
+  return `za ${formatDays(value)}`;
 }
 
 /** Same as describeRemaining, plus the calendar date for date-based items. */
@@ -58,7 +58,7 @@ export function describeDue(view: ItemView): string {
 
 /** Short value for the status ring: "1 200 km" or "23 dni". */
 export function ringValue(remaining: Remaining): string {
-  return remaining.unit === 'km' ? formatKm(remaining.value) : days(Math.abs(remaining.value));
+  return remaining.unit === 'km' ? formatKm(remaining.value) : formatDays(Math.abs(remaining.value));
 }
 
 export type Summary = { headline: string; detail: string };

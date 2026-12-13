@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BackHandler, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { groupDigits, summarize } from '../../domain/copy';
@@ -7,6 +7,7 @@ import { colors, motion, radius, space, status as statusColors, touch } from '..
 import { CarGlyph } from '../../ui/CarGlyph';
 import { haptic } from '../../ui/haptics';
 import { Text } from '../../ui/Text';
+import { useBackClose } from '../../ui/useBackClose';
 import type { FleetEntry } from './useGarage';
 
 type Props = {
@@ -42,14 +43,7 @@ export function CarMenu({ open, top, fleet, selectedIndex, onSelect, onClose }: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  useEffect(() => {
-    if (!open) return;
-    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      onClose();
-      return true;
-    });
-    return () => sub.remove();
-  }, [open, onClose]);
+  useBackClose(open, onClose);
 
   const backdrop = useAnimatedStyle(() => ({ opacity: progress.value * motion.menuBackdropOpacity }));
   const panel = useAnimatedStyle(() => ({

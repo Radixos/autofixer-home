@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { Car, Item, Part } from '../../data';
-import { formatDate } from '../../domain/copy';
+import { formatDate, formatDays } from '../../domain/copy';
 import { planKit } from '../../domain/kit';
 import type { Remaining } from '../../domain/status';
 import { colors, radius, space, status, touch } from '../../theme';
@@ -68,7 +68,7 @@ export function PartsContent({ car, item, part, remaining, inCart, onBack, onAdd
               <View style={styles.flex}>
                 <Text variant="bodyStrong">{offer.brand}</Text>
                 <Text variant="caption" color={colors.inkMuted}>
-                  {offer.distributor} · dostawa w {offer.deliveryDays} {offer.deliveryDays === 1 ? 'dzień' : 'dni'}
+                  {offer.distributor} · dostawa w {formatDays(offer.deliveryDays)}
                 </Text>
               </View>
               <Text variant="bodyStrong">{offer.price} zł</Text>

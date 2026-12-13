@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { BackHandler, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, {
   interpolate,
@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 import { colors, motion, radius, space } from '../theme';
 import { haptic } from './haptics';
+import { useBackClose } from './useBackClose';
 
 type Props = {
   open: boolean;
@@ -62,14 +63,7 @@ export function Sheet({ open, onRequestClose, accessibilityLabel, children }: Pr
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  useEffect(() => {
-    if (!open) return;
-    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      onRequestClose();
-      return true;
-    });
-    return () => sub.remove();
-  }, [open, onRequestClose]);
+  useBackClose(open, onRequestClose);
 
   const pan = usePanGesture({
     activeOffsetY: [-motion.dragStartPx, motion.dragStartPx],

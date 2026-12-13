@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { Fix } from '../../data';
 import { describeDue } from '../../domain/copy';
-import { cheapestOffer, diyCost } from '../../domain/kit';
+import { cheapestOffer, diySaving } from '../../domain/kit';
 import { levelOf, type ItemView } from '../../domain/status';
 import { colors, radius, space, status as statusColors, touch } from '../../theme';
 import { Appear } from '../../ui/Appear';
@@ -36,7 +36,7 @@ export function ResolveContent({ view, fix, done, onFix, onParts, onAsk, onToggl
       id: 'fix',
       icon: '🔧',
       title: 'Napraw sam',
-      detail: `Instrukcja krok po kroku · ok. ${fix.minutes} min · oszczędzasz ok. ${item.costs.independent - diyCost(item.part)} zł`,
+      detail: `Instrukcja krok po kroku · ok. ${fix.minutes} min · oszczędzasz ok. ${diySaving(item.costs, item.part)} zł`,
       onPress: onFix,
     });
   }

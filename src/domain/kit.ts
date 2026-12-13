@@ -1,4 +1,4 @@
-import type { Car, KitLine, Offer, Part } from '../data/types';
+import type { Car, CostComparison, KitLine, Offer, Part } from '../data/types';
 import { addDays, type Remaining } from './status';
 
 export type PlannedLine = {
@@ -41,6 +41,11 @@ export function priceRange(part: Part): { min: number; max: number } {
 /** Doing it yourself: the cheapest fitting part plus the whole kit, before any owned items. */
 export function diyCost(part: Part): number {
   return cheapestOffer(part).price + part.kit.reduce((sum, l) => sum + l.price * l.qty, 0);
+}
+
+/** What doing it yourself saves against an independent workshop. */
+export function diySaving(costs: CostComparison, part: Part): number {
+  return costs.independent - diyCost(part);
 }
 
 export function planKit(

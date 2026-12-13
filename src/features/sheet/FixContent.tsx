@@ -5,7 +5,7 @@ import { colors, motion, radius, space, status } from '../../theme';
 import { Appear } from '../../ui/Appear';
 import { Button } from '../../ui/Button';
 import { Text } from '../../ui/Text';
-import { diyCost, priceRange } from '../../domain/kit';
+import { priceRange } from '../../domain/kit';
 import { CostBars } from './CostBars';
 
 const partPhoto = require('../../../assets/brake-pads.jpg');
@@ -62,7 +62,7 @@ export function FixContent({ item, fix, tipIndex, onChooseParts, onDone }: Props
 
       {item.costs && item.part && (
         <Appear index={3}>
-          <CostBars costs={item.costs} diy={diyCost(item.part)} delayMs={3 * motion.staggerMs + motion.enterMs} />
+          <CostBars costs={item.costs} part={item.part} delayMs={3 * motion.staggerMs + motion.enterMs} />
         </Appear>
       )}
 
