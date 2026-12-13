@@ -14,3 +14,11 @@ Source for the README section "Co zrobiłbym dalej". One line per idea.
 - STATUS: open | Seasonal suggestions from car age and weather (battery, wipers, tyres at 7°C).
 - STATUS: open | Scroll inside the drawer for very large system fonts.
 - STATUS: open | Guides for more jobs (oil, tyres) and deadline helpers (OC offers, booking the technical check).
+
+## Defects found in the quality pass (logged, not fixed there)
+
+- STATUS: open | DEFECT | src/features/home/MechanicCard.tsx:46 - the AI text input stays under the keyboard on Android (input at y 2084-2210 of 2400 while the keyboard is shown; checked with adb). Needs keyboard avoidance (scroll the input into view).
+- STATUS: open | DEFECT | src/features/sheet/PartsContent.tsx:141 - deliveryLine writes "zostało ok. 1 dni" for one day; should use formatDays (Polish plural).
+- STATUS: open | DEFECT | src/features/sheet/PartsContent.tsx:140 - "... są po limicie" assumes a plural item title; fine for brake pads, wrong for a singular part.
+- STATUS: open | DEFECT | App.tsx:15 - useFonts error is ignored: if the font fails to load, the app stays on a blank screen instead of falling back to the system font.
+- STATUS: open | DEFECT | src/features/sheet/MechanicContent.tsx:16 - useTyping keeps its word count if the answer text changes while it types (only when car data changes with the drawer open).
