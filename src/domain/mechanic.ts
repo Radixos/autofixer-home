@@ -22,8 +22,8 @@ export function answerFor(question: Question, car: Car, views: readonly ItemView
     return {
       text:
         'Nie mam jeszcze dość danych, żeby odpowiedzieć na to pewnie, a nie chcę zgadywać. ' +
-        'W pełnej wersji dopytam o szczegóły: kiedy to się dzieje, przy jakiej prędkości i od kiedy. ' +
-        'Potem sprawdzę katalog części dla Twojego VIN.',
+        'Napisz, kiedy to się dzieje, przy jakiej prędkości i od kiedy. ' +
+        'Jeśli objaw dotyczy hamulców albo układu kierowniczego, do czasu sprawdzenia jedź ostrożnie.',
       sources: [],
       confidence: 'niska',
     };

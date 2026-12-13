@@ -1,4 +1,4 @@
-import { findFix } from '../../data';
+import { findFix, tips } from '../../data';
 import { answerFor } from '../../domain/mechanic';
 import type { Garage } from '../home/useGarage';
 import { FixContent } from './FixContent';
@@ -39,6 +39,7 @@ export function SheetRouter({ request: r, garage, sheet, cart }: Props) {
       <ResolveContent
         view={view}
         fix={fix}
+        tip={tips[item.id]?.[r.tipIndex]}
         done={garage.isDone(item.id)}
         onFix={() => sheet.showFix(item)}
         onParts={() => sheet.show({ mode: 'parts', itemId: item.id, tipIndex: sheet.lastTipFor(item) })}
@@ -47,8 +48,6 @@ export function SheetRouter({ request: r, garage, sheet, cart }: Props) {
       />
     );
   }
-
-  if (!fix) return null;
 
   if (r.mode === 'parts') {
     if (!item.part) return null;
@@ -63,6 +62,9 @@ export function SheetRouter({ request: r, garage, sheet, cart }: Props) {
       />
     );
   }
+  if (!fix) return null;
+
+
 
   return (
     <FixContent

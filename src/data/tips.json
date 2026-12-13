@@ -1,0 +1,28 @@
+{
+  "pads-front": [
+    "Piszczenie przy hamowaniu to często wskaźnik zużycia: metalowa blaszka ociera o tarczę.",
+    "Klocki wymienia się zawsze parami na jednej osi, nawet gdy zużył się tylko jeden.",
+    "Po wymianie pierwsze 200 km hamuj łagodnie, żeby klocki dotarły się do tarcz.",
+    "Dłuższa droga hamowania albo drżenie pedału to znak, by sprawdzić też tarcze."
+  ],
+  "oil": [
+    "Sprawdzaj poziom oleju co kilka tankowań, na zimnym silniku i równym podłożu.",
+    "Krótkie trasy zimą zużywają olej szybciej niż długie trasy autostradą.",
+    "Filtr oleju wymieniaj zawsze razem z olejem; to kilkanaście złotych."
+  ],
+  "oc": [
+    "Jazda bez ważnego OC grozi karą z UFG, nawet za jeden dzień przerwy.",
+    "Porównaj oferty na 2–3 tygodnie przed końcem polisy; potem zostaje mniej czasu na wybór.",
+    "Jeśli nie wypowiesz polisy, ubezpieczyciel zwykle odnowi ją automatycznie na kolejny rok."
+  ],
+  "inspection": [
+    "Na przegląd zabierz dowód rejestracyjny; bez niego stacja nie podbije terminu.",
+    "Przed przeglądem sprawdź światła i wycieraczki: to najczęstsze drobne usterki.",
+    "Po terminie przeglądu policja może zatrzymać dowód rejestracyjny."
+  ],
+  "tyres": [
+    "Opony zimowe opłaca się zakładać, gdy temperatura spada poniżej 7°C.",
+    "Minimalny bieżnik zimą to w praktyce 4 mm; prawo dopuszcza 1,6 mm, ale przyczepność spada.",
+    "Przy zmianie opon sprawdź ciśnienie po kilku dniach jazdy."
+  ]
+}

@@ -14,8 +14,8 @@ type Props = {
 /** Entry point of the AI layer: suggested questions from this car's data, or free text. */
 export function MechanicCard({ questions, onAsk, onAskFree }: Props) {
   const [text, setText] = useState('');
+  const question = text.trim();
   const send = () => {
-    const question = text.trim();
     if (!question) return;
     onAskFree(question);
     setText('');
@@ -54,10 +54,10 @@ export function MechanicCard({ questions, onAsk, onAskFree }: Props) {
         />
         <Pressable
           onPress={send}
-          disabled={!text.trim()}
+          disabled={!question}
           accessibilityRole="button"
           accessibilityLabel="Wyślij pytanie"
-          style={({ pressed }) => [styles.send, !text.trim() && styles.sendOff, pressed && styles.sendPressed]}
+          style={({ pressed }) => [styles.send, !question && styles.sendOff, pressed && styles.sendPressed]}
         >
           <Text variant="title" color={colors.onAccent}>
             ↑

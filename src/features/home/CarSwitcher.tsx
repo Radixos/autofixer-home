@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { Car } from '../../data';
 import { groupDigits } from '../../domain/copy';
-import { colors, radius, space, touch } from '../../theme';
+import { colors, radius, space, touch, size } from '../../theme';
 import { CarGlyph } from '../../ui/CarGlyph';
 import { Text } from '../../ui/Text';
 
@@ -22,7 +22,7 @@ export function CarSwitcher({ car, open, onPress }: Props) {
         <CarGlyph color={colors.accent} />
       </View>
       <View style={styles.text}>
-        <Text variant="title" numberOfLines={1}>
+        <Text variant="title" numberOfLines={2}>
           {car.make} {car.model}
         </Text>
         <Text variant="label" color={colors.inkMuted}>
@@ -49,8 +49,8 @@ const styles = StyleSheet.create({
   },
   pressed: { opacity: 0.7 },
   glyph: {
-    width: 56,
-    height: 56,
+    width: size.avatar,
+    height: size.avatar,
     borderRadius: radius.card,
     backgroundColor: colors.accentTint,
     alignItems: 'center',

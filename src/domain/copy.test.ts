@@ -1,5 +1,5 @@
 import type { Car } from '../data/types';
-import { describeDelivery, describeRemaining, fillAnswer, formatKm, plural, summarize } from './copy';
+import { describeDelivery, ringValue, describeRemaining, fillAnswer, formatKm, plural, summarize } from './copy';
 import { carStatus } from './status';
 
 const NBSP = ' ';
@@ -66,10 +66,20 @@ test('fillAnswer takes its facts from the live item, and refuses unknown ids', (
   expect(() => fillAnswer('{{remaining:nope}}', car, views)).toThrow('unknown item "nope"');
 });
 
-test('delivery sentence uses the Polish plural and reads right for any part name', () => {
-  expect(describeDelivery('2026-12-15', 1, false)).toBe(
+test('delivery sentence uses the Polish plural, fits any part name and only suggests a faster offer that exists', () => {
+  const plan = { deliveryDate: '2026-12-15', daysOfDriving: 1, arrivesInTime: false, fasterAvailable: true };
+  expect(describeDelivery(plan)).toBe(
     `Dostawa 15 grudnia 2026. Może nie zdążyć: zostało ok. 1${NBSP}dzień jazdy. Wybierz szybszą dostawę.`,
   );
-  expect(describeDelivery('2026-12-15', 26, true)).toBe(`Dostawa 15 grudnia 2026. Zdążysz: zostało ok. 26${NBSP}dni normalnej jazdy.`);
-  expect(describeDelivery('2026-12-15', null, false)).toBe('Dostawa 15 grudnia 2026. Do tego czasu nie jedź: limit już minął.');
+  expect(describeDelivery({ ...plan, fasterAvailable: false })).toContain('To najszybsza dostawa');
+  expect(describeDelivery({ ...plan, daysOfDriving: 26, arrivesInTime: true })).toBe(
+    `Dostawa 15 grudnia 2026. Zdążysz: zostało ok. 26${NBSP}dni normalnej jazdy.`,
+  );
+  expect(describeDelivery({ ...plan, daysOfDriving: null })).toBe('Dostawa 15 grudnia 2026. Do tego czasu nie jedź: limit już minął.');
+});
+
+test('the ring shows a minus once past the limit, so it never reads as distance left', () => {
+  expect(ringValue({ unit: 'km', value: -300 })).toBe(`−300${NBSP}km`);
+  expect(ringValue({ unit: 'days', value: -3 })).toBe(`−3${NBSP}dni`);
+  expect(ringValue({ unit: 'km', value: 1200 })).toBe(`1${NBSP}200${NBSP}km`);
 });

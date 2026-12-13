@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
-import { ringValue, summarize } from '../../domain/copy';
+import { describeRemaining, ringValue, summarize } from '../../domain/copy';
 import type { CarStatus } from '../../domain/status';
 import { colors, motion, radius, space, status as statusColors } from '../../theme';
 import { Button } from '../../ui/Button';
@@ -27,6 +27,7 @@ export function StatusHero({ status, onResolve }: Props) {
           progress={worst.lifeLeft}
           color={tone.onNavy}
           value={ringValue(worst.remaining)}
+          spoken={describeRemaining(worst.remaining)}
           caption={worst.item.shortTitle}
         />
         {/* Keyed by the sentence, so a new state fades in instead of jumping. */}

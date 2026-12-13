@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedProps, useSharedValue, withSpring } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
-import { colors, motion } from '../theme';
+import { colors, motion, size as sizes } from '../theme';
 import { Text } from './Text';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
@@ -12,6 +12,8 @@ type Props = {
   progress: number;
   color: string;
   value: string;
+  /** What a screen reader says instead of the short value, e.g. "300 km po limicie". */
+  spoken: string;
   caption: string;
   size?: number;
 };
@@ -21,7 +23,7 @@ const STROKE = 10;
 const MIN_ARC = 0.02;
 
 /** A gauge of how much life the most urgent item has left. Springs to each new value. */
-export function StatusRing({ progress, color, value, caption, size = 132 }: Props) {
+export function StatusRing({ progress, color, value, spoken, caption, size = sizes.ring }: Props) {
   const r = (size - STROKE) / 2;
   const circumference = 2 * Math.PI * r;
   const shown = useSharedValue(0);
@@ -36,7 +38,7 @@ export function StatusRing({ progress, color, value, caption, size = 132 }: Prop
     <View
       style={{ width: size, height: size }}
       accessible
-      accessibilityLabel={`${caption}: ${value}`}
+      accessibilityLabel={`${caption}: ${spoken}`}
     >
       <Svg width={size} height={size} style={styles.rotate}>
         <Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.navyRaised} strokeWidth={STROKE} fill="none" />

@@ -51,7 +51,7 @@ export function MechanicContent({ car, question, answer, onShowFix }: Props) {
       </Appear>
 
       <Appear index={2}>
-        <Text variant="body" accessibilityLiveRegion="polite">
+        <Text variant="body" accessibilityLabel={answer.text} accessibilityLiveRegion={finished ? 'polite' : 'none'}>
           {shown}
           {!finished && <Text color={colors.accent}> ▍</Text>}
         </Text>
@@ -60,12 +60,12 @@ export function MechanicContent({ car, question, answer, onShowFix }: Props) {
       {finished && (
         <View style={styles.stack}>
           <Appear index={0} style={styles.facts}>
-            <Text variant="caption" color={colors.inkMuted}>
-              PEWNOŚĆ: {answer.confidence.toUpperCase()}
+            <Text variant="label" color={colors.inkMuted}>
+              Pewność: {answer.confidence}
             </Text>
             {answer.sources.length > 0 && (
-              <Text variant="caption" color={colors.inkMuted}>
-                ŹRÓDŁA: {answer.sources.join(' · ')}
+              <Text variant="label" color={colors.inkMuted}>
+                Źródła: {answer.sources.join(' · ')}
               </Text>
             )}
           </Appear>

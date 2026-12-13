@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-import { colors, motion, radius, space, touch } from '../theme';
+import { colors, motion, radius, space, touch, size } from '../theme';
 import { Text } from './Text';
 
 type Variant = 'primary' | 'quiet' | 'chip';
@@ -16,9 +16,9 @@ type Props = {
 };
 
 const variants: Record<Variant, { background: string; pressed: string; text: string }> = {
-  primary: { background: colors.accent, pressed: colors.accentPressed, text: colors.onAccent },
+  primary: { background: colors.action, pressed: colors.actionPressed, text: colors.onAccent },
   quiet: { background: colors.page, pressed: colors.line, text: colors.ink },
-  chip: { background: colors.accentTint, pressed: '#FFE4CC', text: colors.ink },
+  chip: { background: colors.accentTint, pressed: colors.chipPressed, text: colors.ink },
 };
 
 /** Pressable with a small spring squeeze, so every tap gives visible feedback. */
@@ -64,6 +64,6 @@ const styles = StyleSheet.create({
     gap: space.sm,
     borderRadius: radius.pill,
   },
-  primary: { paddingHorizontal: space.xl, paddingVertical: space.md, minHeight: 56 },
+  primary: { paddingHorizontal: space.xl, paddingVertical: space.md, minHeight: size.primaryButton },
   compact: { paddingHorizontal: space.lg, paddingVertical: space.sm },
 });

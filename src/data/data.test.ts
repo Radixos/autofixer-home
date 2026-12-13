@@ -1,6 +1,7 @@
 import { fillAnswer } from '../domain/copy';
 import { carStatus } from '../domain/status';
-import { cars, findFix, fixes } from './index';
+import { partPhotos } from '../ui/partPhotos';
+import { cars, findFix, fixes, tips } from './index';
 
 // The JSON is cast to its types once (index.ts); these checks cover what the cast cannot.
 describe.each(cars.map((car) => [car.id, car] as const))('car %s', (_, car) => {
@@ -16,6 +17,14 @@ describe.each(cars.map((car) => [car.id, car] as const))('car %s', (_, car) => {
       expect(item.costs).toBeDefined();
       expect(item.part?.offers.length).toBeGreaterThan(0);
     }
+  });
+
+  test('every item has at least two tips, so the next opening can show a different one', () => {
+    for (const item of car.items) expect(tips[item.id]?.length ?? 0).toBeGreaterThanOrEqual(2);
+  });
+
+  test('every part names a bundled photo', () => {
+    for (const item of car.items) if (item.part) expect(partPhotos[item.part.photo]).toBeDefined();
   });
 
   test('every AI answer resolves against this car and links to a real item', () => {

@@ -60,7 +60,7 @@ export function CarMenu({ open, top, fleet, selectedIndex, onSelect, onClose }: 
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents={open ? 'auto' : 'none'}>
       <Animated.View style={[styles.backdrop, { top }, backdrop]}>
-        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Zamknij listę aut" />
+        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityRole="button" accessibilityLabel="Zamknij listę aut" />
       </Animated.View>
       <Animated.View style={[styles.panel, { top }, panel]} accessibilityViewIsModal>
         {fleet.map(({ car, status }, index) => {

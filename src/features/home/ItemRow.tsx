@@ -27,7 +27,7 @@ export function ItemRow({ view, done, onOpen }: Props) {
       <View style={styles.text}>
         <Text variant="bodyStrong">{view.item.title}</Text>
         <Text variant="label" color={done ? statusColors.ok.onLight : tone.onLight}>
-          {done ? `Zrobione · następne ${due}` : due}
+          {done ? `Zrobione · następny termin: ${due}` : due}
         </Text>
       </View>
       <Text variant="title" color={colors.inkMuted} accessibilityElementsHidden>

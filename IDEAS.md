@@ -14,6 +14,10 @@ Source for the README section "Co zrobiłbym dalej". One line per idea.
 - STATUS: open | Seasonal suggestions from car age and weather (battery, wipers, tyres at 7°C).
 - STATUS: open | Scroll inside the drawer for very large system fonts.
 - STATUS: open | Guides for more jobs (oil, tyres) and deadline helpers (OC offers, booking the technical check).
+- STATUS: open | Undo toast after "Już zrobione" (today undo lives on the row under "Zrobione"). From the UX review.
+- STATUS: open | Cart view: count on home, remove, checkout; the cart today only remembers that the kit was added, not which offer. From the UX review.
+- STATUS: open | Tap to skip the AI typing effect (reduced motion already shows the full answer at once).
+- STATUS: open | Check the VIN claim against real data once a parts catalogue exists; today every offer in the data is VIN-matched by contract.
 
 ## Defects found in the quality pass (fixed afterwards in their own commit)
 

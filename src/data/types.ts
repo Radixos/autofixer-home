@@ -25,6 +25,9 @@ export type KitLine = {
 
 export type Part = {
   name: string;
+  /** Key into ui/partPhotos; images are bundled, so the data names them and the UI resolves them. */
+  photo: string;
+  photoAlt: string;
   offers: Offer[];
   kit: KitLine[];
 };

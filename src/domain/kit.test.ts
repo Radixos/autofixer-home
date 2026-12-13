@@ -3,6 +3,8 @@ import { diyCost, planKit, priceRange } from './kit';
 
 const part: Part = {
   name: 'Klocki',
+  photo: 'brake-pads',
+  photoAlt: 'Klocki',
   offers: [
     { id: 'cheap', distributor: 'A', brand: 'X', price: 100, deliveryDays: 3 },
     { id: 'fast', distributor: 'B', brand: 'Y', price: 130, deliveryDays: 1 },

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { Car, Part } from '../../data';
-import { describeDelivery, formatDate, formatDays } from '../../domain/copy';
+import { describeDelivery, formatDate, formatDays, formatPln } from '../../domain/copy';
 import { planKit } from '../../domain/kit';
 import type { Remaining } from '../../domain/status';
 import { colors, radius, space, status, touch } from '../../theme';
@@ -61,6 +61,7 @@ export function PartsContent({ car, part, remaining, inCart, onBack, onAddToCart
               }}
               accessibilityRole="radio"
               accessibilityState={{ selected }}
+              accessibilityLabel={`${offer.brand}, ${offer.distributor}, dostawa w ${formatDays(offer.deliveryDays)}, ${formatPln(offer.price)}`}
               style={[styles.offer, selected && styles.offerOn]}
             >
               <View style={[styles.radio, selected && styles.radioOn]} />
@@ -70,7 +71,7 @@ export function PartsContent({ car, part, remaining, inCart, onBack, onAddToCart
                   {offer.distributor} · dostawa w {formatDays(offer.deliveryDays)}
                 </Text>
               </View>
-              <Text variant="bodyStrong">{offer.price} zł</Text>
+              <Text variant="bodyStrong">{formatPln(offer.price)}</Text>
             </Pressable>
           );
         })}
@@ -102,13 +103,13 @@ export function PartsContent({ car, part, remaining, inCart, onBack, onAddToCart
               {owned && (
                 <Text variant="caption" color={colors.accentPressed}>
                   {included
-                    ? 'Dodane mimo zamówienia z ' + formatDate(owned.orderDate)
-                    : `Masz z zamówienia z ${formatDate(owned.orderDate)}. Zużyte? Dotknij, by dodać.`}
+                    ? `Dodane, choć masz z zamówienia z ${formatDate(owned.orderDate)}. Dotknij, by usunąć.`
+                    : `Masz z zamówienia z ${formatDate(owned.orderDate)}, więc pomijam. Brakuje? Dotknij, by dodać.`}
                 </Text>
               )}
             </View>
             <Text variant="label" color={included ? colors.ink : colors.inkMuted}>
-              {line.price * line.qty} zł
+              {formatPln(line.price * line.qty)}
             </Text>
           </Pressable>
         ))}
@@ -116,13 +117,14 @@ export function PartsContent({ car, part, remaining, inCart, onBack, onAddToCart
 
       <Appear index={3} style={[styles.delivery, { backgroundColor: plan.arrivesInTime ? status.ok.tint : status.soon.tint }]}>
         <Text variant="label" color={plan.arrivesInTime ? status.ok.onLight : status.soon.onLight}>
-          {describeDelivery(plan.deliveryDate, plan.daysOfDriving, plan.arrivesInTime)}
+          {plan.arrivesInTime ? '✓ ' : '! '}
+          {describeDelivery(plan)}
         </Text>
       </Appear>
 
       <Appear index={4}>
         <Button
-          label={inCart ? '✓ W koszyku' : `Do koszyka · ${plan.total} zł`}
+          label={inCart ? '✓ W koszyku' : `Do koszyka · ${formatPln(plan.total)}`}
           onPress={onAddToCart}
           tone={inCart ? { background: status.ok.tint, text: status.ok.onLight } : undefined}
         />
@@ -149,7 +151,7 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
   },
   offerOn: { borderColor: colors.accent, backgroundColor: colors.accentTint },
-  radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: colors.line },
+  radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: colors.control },
   radioOn: { borderColor: colors.accent, borderWidth: 6 },
   line: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: touch },
   check: {
@@ -157,7 +159,7 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 6,
     borderWidth: 2,
-    borderColor: colors.line,
+    borderColor: colors.control,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -17,6 +17,8 @@ export type KitPlan = {
   /** Days of normal driving left before the part is due; null when it is already overdue. */
   daysOfDriving: number | null;
   arrivesInTime: boolean;
+  /** Another offer would arrive sooner. */
+  fasterAvailable: boolean;
 };
 
 /** Units of a sku bought in past orders, with the latest order date. */
@@ -71,5 +73,6 @@ export function planKit(
     deliveryDate: addDays(car.asOf, offer.deliveryDays),
     daysOfDriving,
     arrivesInTime: daysOfDriving !== null && offer.deliveryDays < daysOfDriving,
+    fasterAvailable: part.offers.some((o) => o.deliveryDays < offer.deliveryDays),
   };
 }

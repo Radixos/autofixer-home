@@ -5,17 +5,18 @@ import { colors, motion, radius, space, status } from '../../theme';
 import { Appear } from '../../ui/Appear';
 import { Button } from '../../ui/Button';
 import { Text } from '../../ui/Text';
-import { DIFFICULTY_LABEL } from '../../domain/copy';
+import { DIFFICULTY_LABEL, formatPln } from '../../domain/copy';
+import { partPhotos } from '../../ui/partPhotos';
 import { priceRange } from '../../domain/kit';
 import { CostBars } from './CostBars';
 
-const partPhoto = require('../../../assets/brake-pads.jpg');
+/** One pip per difficulty level. */
+const PIPS: readonly Fix['difficulty'][] = [1, 2, 3];
 
 type Props = { item: Item; fix: Fix; tipIndex: number; onChooseParts: () => void; onDone: () => void };
 
 /** "Fix it yourself": can I do it, what do I need, what will it cost, and the part that fits. */
 export function FixContent({ item, fix, tipIndex, onChooseParts, onDone }: Props) {
-  const range = item.part && priceRange(item.part);
   return (
     <View style={styles.stack}>
       <Appear index={0} style={styles.gapSm}>
@@ -24,7 +25,7 @@ export function FixContent({ item, fix, tipIndex, onChooseParts, onDone }: Props
         </Text>
         <View style={styles.meta}>
           <View style={styles.difficulty} accessible accessibilityLabel={`Trudność: ${DIFFICULTY_LABEL[fix.difficulty]}`}>
-            {[1, 2, 3].map((n) => (
+            {PIPS.map((n) => (
               <View key={n} style={[styles.pip, n <= fix.difficulty && styles.pipOn]} />
             ))}
             <Text variant="label">{DIFFICULTY_LABEL[fix.difficulty]}</Text>
@@ -47,11 +48,11 @@ export function FixContent({ item, fix, tipIndex, onChooseParts, onDone }: Props
 
       {item.part && (
         <Appear index={2} style={styles.part}>
-          <Image source={partPhoto} style={styles.photo} contentFit="cover" accessibilityLabel="Zdjęcie klocków hamulcowych" />
+          <Image source={partPhotos[item.part.photo]} style={styles.photo} contentFit="cover" accessibilityLabel={item.part.photoAlt} />
           <View style={styles.partText}>
             <Text variant="bodyStrong">{item.part.name}</Text>
             <Text variant="title">
-              {range?.min}–{range?.max} zł
+              {priceRange(item.part).min}–{formatPln(priceRange(item.part).max)}
             </Text>
             <Text variant="label" color={status.ok.onLight}>
               ✓ Pasuje do Twojego auta (VIN)
@@ -68,7 +69,7 @@ export function FixContent({ item, fix, tipIndex, onChooseParts, onDone }: Props
 
       <Appear index={4} style={styles.gapSm}>
         {item.part && <Button label="Wybierz części" onPress={onChooseParts} />}
-        <Button variant="quiet" label="Oznacz jako wymienione" onPress={onDone} />
+        <Button variant="quiet" label="Już zrobione" onPress={onDone} />
       </Appear>
     </View>
   );

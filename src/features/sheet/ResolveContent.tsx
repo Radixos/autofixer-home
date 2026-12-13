@@ -1,17 +1,22 @@
+import { Image } from 'expo-image';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { Fix } from '../../data';
-import { describeDue, RISK_LABEL } from '../../domain/copy';
+import { describeDue, formatDays, formatPln, RISK_LABEL } from '../../domain/copy';
 import { cheapestOffer, diySaving } from '../../domain/kit';
 import { levelOf, type ItemView } from '../../domain/status';
-import { colors, radius, space, status as statusColors, touch } from '../../theme';
+import { colors, motion, radius, size, space, status as statusColors, touch } from '../../theme';
 import { Appear } from '../../ui/Appear';
+import { partPhotos } from '../../ui/partPhotos';
 import { Text } from '../../ui/Text';
+import { LifeBar } from './LifeBar';
 
-type Option = { id: string; icon: string; title: string; detail: string; onPress: () => void };
+type Option = { id: string; icon: string; title: string; detail: string; photo?: string; onPress: () => void };
 
 type Props = {
   view: ItemView;
   fix: Fix | undefined;
+  /** A short fact about this item, different from the one shown at the last opening. */
+  tip: string | undefined;
   done: boolean;
   onFix: () => void;
   onParts: () => void;
@@ -20,7 +25,7 @@ type Props = {
 };
 
 /** Every way to resolve one item, in one place: fix it, buy the parts, ask, or mark it done. */
-export function ResolveContent({ view, fix, done, onFix, onParts, onAsk, onToggleDone }: Props) {
+export function ResolveContent({ view, fix, tip, done, onFix, onParts, onAsk, onToggleDone }: Props) {
   const { item } = view;
   const tone = statusColors[done ? 'ok' : levelOf(view)];
   const options: Option[] = [];
@@ -30,7 +35,8 @@ export function ResolveContent({ view, fix, done, onFix, onParts, onAsk, onToggl
       id: 'fix',
       icon: '🔧',
       title: 'Napraw sam',
-      detail: `Instrukcja krok po kroku · ok. ${fix.minutes} min · oszczędzasz ok. ${diySaving(item.costs, item.part)} zł`,
+      detail: `Instrukcja krok po kroku · ok. ${fix.minutes} min · oszczędzasz ok. ${formatPln(diySaving(item.costs, item.part))}`,
+      photo: item.part.photo,
       onPress: onFix,
     });
   }
@@ -40,7 +46,7 @@ export function ResolveContent({ view, fix, done, onFix, onParts, onAsk, onToggl
       id: 'parts',
       icon: '📦',
       title: 'Kup części',
-      detail: `Od ${cheapestOffer(item.part).price} zł · pasują do Twojego VIN · dostawa od ${fastest} ${fastest === 1 ? 'dnia' : 'dni'}`,
+      detail: `Od ${formatPln(cheapestOffer(item.part).price)} · pasują do Twojego VIN · najszybsza dostawa: ${formatDays(fastest)}`,
       onPress: onParts,
     });
   }
@@ -50,7 +56,7 @@ export function ResolveContent({ view, fix, done, onFix, onParts, onAsk, onToggl
   options.push(
     done
       ? { id: 'undo', icon: '↺', title: 'Cofnij „zrobione”', detail: 'Wraca poprzedni termin', onPress: onToggleDone }
-      : { id: 'done', icon: '✓', title: 'Już zrobione', detail: 'Ustawię kolejny termin od dziś', onPress: onToggleDone },
+      : { id: 'done', icon: '✓', title: 'Już zrobione', detail: 'Zapiszę wykonanie i wyliczę następny termin', onPress: onToggleDone },
   );
 
   return (
@@ -60,7 +66,7 @@ export function ResolveContent({ view, fix, done, onFix, onParts, onAsk, onToggl
           {item.title}
         </Text>
         <Text variant="label" color={tone.onLight}>
-          {done ? 'Zrobione · następne ' : ''}
+          {done ? 'Zrobione · następny termin: ' : ''}
           {describeDue(view)}
         </Text>
         {!done && (
@@ -70,21 +76,37 @@ export function ResolveContent({ view, fix, done, onFix, onParts, onAsk, onToggl
         )}
       </Appear>
 
+      <Appear index={1} style={styles.gapMd}>
+        <LifeBar view={view} color={tone.onLight} delayMs={motion.staggerMs + motion.enterMs} />
+        {tip && (
+          <View style={styles.tip}>
+            <Text variant="caption" color={colors.accentPressed}>
+              DOBRZE WIEDZIEĆ
+            </Text>
+            <Text variant="body">{tip}</Text>
+          </View>
+        )}
+      </Appear>
+
       <View style={styles.gapSm}>
         {options.map((option, index) => (
-          <Appear key={option.id} index={index + 1}>
+          <Appear key={option.id} index={index + 2}>
             <Pressable
               onPress={option.onPress}
               accessibilityRole="button"
               accessibilityLabel={`${option.title}. ${option.detail}`}
               style={({ pressed }) => [styles.option, pressed && styles.pressed]}
             >
-              <View style={[styles.icon, option.id === 'done' && { backgroundColor: statusColors.ok.tint }]}>
-                <Text variant="label">{option.icon}</Text>
-              </View>
+              {option.photo ? (
+                <Image source={partPhotos[option.photo]} style={styles.icon} contentFit="cover" accessibilityElementsHidden />
+              ) : (
+                <View style={[styles.icon, option.id === 'done' && { backgroundColor: statusColors.ok.tint }]}>
+                  <Text variant="label">{option.icon}</Text>
+                </View>
+              )}
               <View style={styles.text}>
                 <Text variant="bodyStrong">{option.title}</Text>
-                <Text variant="caption" color={colors.inkMuted}>
+                <Text variant="label" color={colors.inkMuted}>
                   {option.detail}
                 </Text>
               </View>
@@ -103,6 +125,8 @@ const styles = StyleSheet.create({
   stack: { gap: space.lg },
   gapXs: { gap: space.xs },
   gapSm: { gap: space.sm },
+  gapMd: { gap: space.md },
+  tip: { gap: space.xs, backgroundColor: colors.accentTint, borderRadius: radius.card, padding: space.md },
   option: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -116,8 +140,8 @@ const styles = StyleSheet.create({
   },
   pressed: { backgroundColor: colors.page },
   icon: {
-    width: 40,
-    height: 40,
+    width: size.iconTile,
+    height: size.iconTile,
     borderRadius: radius.sm,
     backgroundColor: colors.accentTint,
     alignItems: 'center',

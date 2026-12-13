@@ -1,4 +1,5 @@
 import type { Car } from '../data/types';
+import type { KitPlan } from './kit';
 import { type CarStatus, type ItemView, type Remaining } from './status';
 
 /** Polish plural: 1 dzień, 2-4 dni (but 12-14 dni), 5+ dni. */
@@ -56,17 +57,26 @@ export function describeDue(view: ItemView): string {
   return view.item.due.unit === 'date' ? `${base} (${formatDate(view.item.due.on)})` : base;
 }
 
-/** Short value for the status ring: "1 200 km" or "23 dni". */
+/** Short value for the status ring: "1 200 km", "23 dni", or "−300 km" once past the limit. */
 export function ringValue(remaining: Remaining): string {
-  return remaining.unit === 'km' ? formatKm(remaining.value) : formatDays(Math.abs(remaining.value));
+  const amount = Math.abs(remaining.value);
+  const shown = remaining.unit === 'km' ? formatKm(amount) : formatDays(amount);
+  return remaining.value < 0 ? `−${shown}` : shown;
 }
 
-/** Delivery date against the driving the car has left; null days means the part is already overdue. */
-export function describeDelivery(date: string, daysOfDriving: number | null, inTime: boolean): string {
-  const arrives = `Dostawa ${formatDate(date)}.`;
-  if (daysOfDriving === null) return `${arrives} Do tego czasu nie jedź: limit już minął.`;
-  if (inTime) return `${arrives} Zdążysz: zostało ok. ${formatDays(daysOfDriving)} normalnej jazdy.`;
-  return `${arrives} Może nie zdążyć: zostało ok. ${formatDays(daysOfDriving)} jazdy. Wybierz szybszą dostawę.`;
+/** Price in whole złoty: "1 290 zł". */
+export function formatPln(value: number): string {
+  return `${groupDigits(value)} zł`;
+}
+
+/** Delivery date against the driving the car has left. */
+export function describeDelivery(plan: Pick<KitPlan, 'deliveryDate' | 'daysOfDriving' | 'arrivesInTime' | 'fasterAvailable'>): string {
+  const arrives = `Dostawa ${formatDate(plan.deliveryDate)}.`;
+  if (plan.daysOfDriving === null) return `${arrives} Do tego czasu nie jedź: limit już minął.`;
+  const left = formatDays(plan.daysOfDriving);
+  if (plan.arrivesInTime) return `${arrives} Zdążysz: zostało ok. ${left} normalnej jazdy.`;
+  const advice = plan.fasterAvailable ? 'Wybierz szybszą dostawę.' : 'To najszybsza dostawa, więc do tego czasu jeździj mniej.';
+  return `${arrives} Może nie zdążyć: zostało ok. ${left} jazdy. ${advice}`;
 }
 
 export const DIFFICULTY_LABEL = { 1: 'Łatwa', 2: 'Średnia', 3: 'Trudna' } as const;

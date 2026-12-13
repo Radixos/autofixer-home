@@ -16,16 +16,26 @@ export const colors = {
   accent: '#EA580C',
   accentPressed: '#C2410C',
   accentTint: '#FFF4EB',
+  chipPressed: '#FFE4CC',
+  /** Main buttons: the deeper brand orange, so white labels pass 4.5:1 (#EA580C gives 3.6:1). */
+  action: '#C2410C',
+  actionPressed: '#9A3412',
+  /** Borders of unselected radios and checkboxes, and neutral chart bars: 3:1 on white and page. */
+  control: '#7C8193',
+  glyphHub: '#C9C9D1',
   onAccent: '#FFFFFF',
   backdrop: '#0B1018',
 } as const;
 
-/** Status colours: the bright set sits on navy, the deep set on white cards (both pass 4.5:1). */
+/** Status colours: the bright set sits on navy, the deep set on white cards (theme/contrast.test.ts checks 4.5:1). */
 export const status: Record<CarLevel, { onNavy: string; onLight: string; tint: string }> = {
   ok: { onNavy: '#4ADE80', onLight: '#15803D', tint: '#DCFCE7' },
   soon: { onNavy: '#FACC15', onLight: '#A16207', tint: '#FEF9C3' },
   stop: { onNavy: '#F87171', onLight: '#B91C1C', tint: '#FEE2E2' },
 };
+
+/** Fixed sizes reused across components. */
+export const size = { primaryButton: 56, avatar: 56, ring: 132, iconTile: 40 } as const;
 
 export const fonts = {
   medium: 'Montserrat_500Medium',

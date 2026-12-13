@@ -44,7 +44,7 @@ export function HomeScreen() {
       <ItemRow
         view={view}
         done={garage.isDone(view.item.id)}
-        onOpen={() => sheet.show({ mode: 'resolve', itemId: view.item.id })}
+        onOpen={() => sheet.showResolve(view.item)}
       />
     </Animated.View>
   );
@@ -68,7 +68,7 @@ export function HomeScreen() {
           <Animated.View key={car.id} entering={FadeIn.duration(motion.enterMs)} style={styles.stack}>
             <StatusHero
               status={status}
-              onResolve={() => sheet.show({ mode: 'resolve', itemId: status.worst.item.id })}
+              onResolve={() => sheet.showResolve(status.worst.item)}
             />
 
             <View style={styles.card}>

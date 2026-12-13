@@ -21,6 +21,8 @@
         "fixId": "brake-pads-front",
         "part": {
           "name": "Klocki hamulcowe przód, komplet 4 szt.",
+          "photo": "brake-pads",
+          "photoAlt": "Zdjęcie klocków hamulcowych",
           "offers": [
             {
               "id": "o1",
@@ -182,6 +184,8 @@
         "fixId": "brake-pads-front",
         "part": {
           "name": "Klocki hamulcowe przód, komplet 4 szt.",
+          "photo": "brake-pads",
+          "photoAlt": "Zdjęcie klocków hamulcowych",
           "offers": [
             {
               "id": "y1",
