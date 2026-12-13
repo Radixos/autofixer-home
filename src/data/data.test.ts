@@ -14,6 +14,7 @@ describe.each(cars.map((car) => [car.id, car] as const))('car %s', (_, car) => {
       expect(findFix(item.fixId)).toBeDefined();
       expect(item.part).toBeDefined();
       expect(item.costs).toBeDefined();
+      expect(item.part?.offers.length).toBeGreaterThan(0);
     }
   });
 

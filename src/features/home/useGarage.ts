@@ -42,11 +42,12 @@ export function useGarage(): Garage {
   };
 
   const toggleDone = (itemId: string) => {
-    const wasDone = doneIds.includes(itemId);
-    haptic(wasDone ? 'undo' : 'done');
-    setDoneByCar({
-      ...doneByCar,
-      [car.id]: wasDone ? doneIds.filter((id) => id !== itemId) : [...doneIds, itemId],
+    const carId = car.id;
+    haptic(doneIds.includes(itemId) ? 'undo' : 'done');
+    // Functional update: the call may come after a delay, when this render's state is stale.
+    setDoneByCar((prev) => {
+      const ids = prev[carId] ?? NONE_DONE;
+      return { ...prev, [carId]: ids.includes(itemId) ? ids.filter((id) => id !== itemId) : [...ids, itemId] };
     });
   };
 

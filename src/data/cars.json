@@ -21,13 +21,53 @@
         "fixId": "brake-pads-front",
         "part": {
           "name": "Klocki hamulcowe przód, komplet 4 szt.",
-          "priceMin": 119,
-          "priceMax": 189
+          "offers": [
+            {
+              "id": "o1",
+              "distributor": "Magazyn Warszawa",
+              "brand": "TRW",
+              "price": 139,
+              "deliveryDays": 2
+            },
+            {
+              "id": "o2",
+              "distributor": "Magazyn Poznań",
+              "brand": "Bosch",
+              "price": 159,
+              "deliveryDays": 1
+            },
+            {
+              "id": "o3",
+              "distributor": "Magazyn Katowice",
+              "brand": "Ferodo",
+              "price": 189,
+              "deliveryDays": 3
+            }
+          ],
+          "kit": [
+            {
+              "sku": "grease-caliper",
+              "name": "Smar do prowadnic jarzma",
+              "qty": 1,
+              "price": 19
+            },
+            {
+              "sku": "brake-cleaner",
+              "name": "Zmywacz do hamulców 500 ml",
+              "qty": 1,
+              "price": 18
+            },
+            {
+              "sku": "caliper-bolts",
+              "name": "Śruby jarzma",
+              "qty": 2,
+              "price": 12
+            }
+          ]
         },
         "costs": {
           "dealer": 640,
-          "independent": 390,
-          "diy": 149
+          "independent": 390
         }
       },
       {
@@ -100,6 +140,24 @@
         "confidence": "wysoka",
         "itemId": "inspection"
       }
+    ],
+    "kmPerDay": 45,
+    "orders": [
+      {
+        "date": "2026-03-12",
+        "lines": [
+          {
+            "sku": "grease-caliper",
+            "name": "Smar do prowadnic jarzma",
+            "qty": 1
+          },
+          {
+            "sku": "brake-cleaner",
+            "name": "Zmywacz do hamulców 500 ml",
+            "qty": 2
+          }
+        ]
+      }
     ]
   },
   {
@@ -124,13 +182,53 @@
         "fixId": "brake-pads-front",
         "part": {
           "name": "Klocki hamulcowe przód, komplet 4 szt.",
-          "priceMin": 89,
-          "priceMax": 159
+          "offers": [
+            {
+              "id": "y1",
+              "distributor": "Magazyn Katowice",
+              "brand": "Textar",
+              "price": 99,
+              "deliveryDays": 2
+            },
+            {
+              "id": "y2",
+              "distributor": "Magazyn Warszawa",
+              "brand": "Brembo",
+              "price": 129,
+              "deliveryDays": 1
+            },
+            {
+              "id": "y3",
+              "distributor": "Magazyn Poznań",
+              "brand": "ATE",
+              "price": 149,
+              "deliveryDays": 3
+            }
+          ],
+          "kit": [
+            {
+              "sku": "grease-caliper",
+              "name": "Smar do prowadnic jarzma",
+              "qty": 1,
+              "price": 19
+            },
+            {
+              "sku": "brake-cleaner",
+              "name": "Zmywacz do hamulców 500 ml",
+              "qty": 1,
+              "price": 18
+            },
+            {
+              "sku": "caliper-bolts",
+              "name": "Śruby jarzma",
+              "qty": 2,
+              "price": 12
+            }
+          ]
         },
         "costs": {
           "dealer": 520,
-          "independent": 320,
-          "diy": 119
+          "independent": 320
         }
       },
       {
@@ -204,6 +302,8 @@
         "confidence": "wysoka",
         "itemId": "inspection"
       }
-    ]
+    ],
+    "kmPerDay": 30,
+    "orders": []
   }
 ]

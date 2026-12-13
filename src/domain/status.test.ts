@@ -10,7 +10,7 @@ function dateItem(id: string, on: string, risk: Risk): Item {
 }
 
 function car(items: Item[]): Car {
-  return { id: 'c', make: 'M', model: 'X', year: 2015, mileageKm: 100000, asOf: '2026-12-13', items, mechanic: [] };
+  return { id: 'c', make: 'M', model: 'X', year: 2015, mileageKm: 100000, kmPerDay: 50, asOf: '2026-12-13', items, mechanic: [], orders: [] };
 }
 
 describe('carStatus', () => {

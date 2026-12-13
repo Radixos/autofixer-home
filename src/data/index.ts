@@ -11,4 +11,4 @@ export function findFix(fixId: string | undefined): Fix | undefined {
   return fixes.find((fix) => fix.id === fixId);
 }
 
-export type { Car, Fix, Item, MechanicQuestion } from './types';
+export type { Car, Fix, Item, MechanicQuestion, Part } from './types';

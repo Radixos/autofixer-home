@@ -49,6 +49,8 @@ const car: Car = {
     },
   ],
   mechanic: [],
+  kmPerDay: 50,
+  orders: [],
 };
 
 test('a legal stop names the item, its date and the legal reason', () => {

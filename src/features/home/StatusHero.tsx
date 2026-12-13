@@ -9,18 +9,16 @@ import { Text } from '../../ui/Text';
 
 type Props = {
   status: CarStatus;
-  onFix: () => void;
-  onDone: () => void;
+  onResolve: () => void;
 };
 
 const ICON = { ok: '✓', soon: '!', stop: '✕' } as const;
 
 /** Answers "is my car OK, and what do I do next?" in one block. */
-export function StatusHero({ status, onFix, onDone }: Props) {
+export function StatusHero({ status, onResolve }: Props) {
   const { headline, detail } = summarize(status);
   const tone = statusColors[status.level];
   const { worst } = status;
-  const canFix = worst.item.fixId !== undefined;
 
   return (
     <View style={styles.card}>
@@ -46,12 +44,9 @@ export function StatusHero({ status, onFix, onDone }: Props) {
           </Text>
         </Animated.View>
       </View>
-      {status.level !== 'ok' &&
-        (canFix ? (
-          <Button label="Napraw sam" onPress={onFix} accessibilityHint="Otwiera instrukcję i pasującą część" />
-        ) : (
-          <Button label="Oznacz jako zrobione" onPress={onDone} />
-        ))}
+      {status.level !== 'ok' && (
+        <Button label="Co mogę zrobić?" onPress={onResolve} accessibilityHint="Pokazuje sposoby: naprawa, części, mechanik" />
+      )}
     </View>
   );
 }

@@ -5,15 +5,17 @@ import { colors, motion, radius, space, status } from '../../theme';
 import { Appear } from '../../ui/Appear';
 import { Button } from '../../ui/Button';
 import { Text } from '../../ui/Text';
+import { diyCost, priceRange } from '../../domain/kit';
 import { CostBars } from './CostBars';
 
 const partPhoto = require('../../../assets/brake-pads.jpg');
 const DIFFICULTY = { 1: 'Łatwa', 2: 'Średnia', 3: 'Trudna' } as const;
 
-type Props = { item: Item; fix: Fix; tipIndex: number; onDone: () => void };
+type Props = { item: Item; fix: Fix; tipIndex: number; onChooseParts: () => void; onDone: () => void };
 
 /** "Fix it yourself": can I do it, what do I need, what will it cost, and the part that fits. */
-export function FixContent({ item, fix, tipIndex, onDone }: Props) {
+export function FixContent({ item, fix, tipIndex, onChooseParts, onDone }: Props) {
+  const range = item.part && priceRange(item.part);
   return (
     <View style={styles.stack}>
       <Appear index={0} style={styles.gapSm}>
@@ -49,7 +51,7 @@ export function FixContent({ item, fix, tipIndex, onDone }: Props) {
           <View style={styles.partText}>
             <Text variant="bodyStrong">{item.part.name}</Text>
             <Text variant="title">
-              {item.part.priceMin}–{item.part.priceMax} zł
+              {range?.min}–{range?.max} zł
             </Text>
             <Text variant="label" color={status.ok.onLight}>
               ✓ Pasuje do Twojego auta (VIN)
@@ -58,14 +60,15 @@ export function FixContent({ item, fix, tipIndex, onDone }: Props) {
         </Appear>
       )}
 
-      {item.costs && (
+      {item.costs && item.part && (
         <Appear index={3}>
-          <CostBars costs={item.costs} delayMs={3 * motion.staggerMs + motion.enterMs} />
+          <CostBars costs={item.costs} diy={diyCost(item.part)} delayMs={3 * motion.staggerMs + motion.enterMs} />
         </Appear>
       )}
 
-      <Appear index={4}>
-        <Button label="Oznacz jako wymienione" onPress={onDone} />
+      <Appear index={4} style={styles.gapSm}>
+        {item.part && <Button label="Wybierz części" onPress={onChooseParts} />}
+        <Button variant="quiet" label="Oznacz jako wymienione" onPress={onDone} />
       </Appear>
     </View>
   );

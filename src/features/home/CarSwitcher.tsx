@@ -5,16 +5,17 @@ import { colors, radius, space, touch } from '../../theme';
 import { CarGlyph } from '../../ui/CarGlyph';
 import { Text } from '../../ui/Text';
 
-type Props = { car: Car; carCount: number; onPress: () => void };
+type Props = { car: Car; open: boolean; onPress: () => void };
 
-/** The current car; a tap opens the list of all cars. */
-export function CarSwitcher({ car, carCount, onPress }: Props) {
+/** The current car; a tap drops the list of all cars down from here. */
+export function CarSwitcher({ car, open, onPress }: Props) {
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${car.make} ${car.model}, ${car.year}, ${groupDigits(car.mileageKm)} km`}
-      accessibilityHint={`Otwiera listę Twoich aut (${carCount})`}
+      accessibilityHint="Otwiera listę Twoich aut"
+      accessibilityState={{ expanded: open }}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
       <View style={styles.glyph}>
@@ -30,7 +31,7 @@ export function CarSwitcher({ car, carCount, onPress }: Props) {
       </View>
       <View style={styles.switch}>
         <Text variant="label" color={colors.accentPressed}>
-          Zmień ▾
+          {open ? 'Zamknij ▴' : 'Zmień ▾'}
         </Text>
       </View>
     </Pressable>

@@ -6,7 +6,7 @@ import { groupDigits } from '../../domain/copy';
 import { colors, radius, space, status } from '../../theme';
 import { Text } from '../../ui/Text';
 
-type Props = { costs: CostComparison; delayMs: number };
+type Props = { costs: CostComparison; diy: number; delayMs: number };
 
 function Bar({ label, value, max, color, delayMs }: { label: string; value: number; max: number; color: string; delayMs: number }) {
   const grow = useSharedValue(0);
@@ -31,9 +31,9 @@ function Bar({ label, value, max, color, delayMs }: { label: string; value: numb
 }
 
 /** What the same job costs at a dealer, at an independent workshop and on your own. */
-export function CostBars({ costs, delayMs }: Props) {
-  const max = Math.max(costs.dealer, costs.independent, costs.diy);
-  const saved = costs.independent - costs.diy;
+export function CostBars({ costs, diy, delayMs }: Props) {
+  const max = Math.max(costs.dealer, costs.independent, diy);
+  const saved = costs.independent - diy;
   return (
     <View style={styles.wrap}>
       <View style={styles.head}>
@@ -44,7 +44,7 @@ export function CostBars({ costs, delayMs }: Props) {
       </View>
       <Bar label="ASO" value={costs.dealer} max={max} color={colors.line} delayMs={delayMs} />
       <Bar label="Warsztat" value={costs.independent} max={max} color={colors.line} delayMs={delayMs + 80} />
-      <Bar label="Ty" value={costs.diy} max={max} color={colors.accent} delayMs={delayMs + 160} />
+      <Bar label="Ty" value={diy} max={max} color={colors.accent} delayMs={delayMs + 160} />
     </View>
   );
 }
