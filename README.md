@@ -108,7 +108,7 @@ Porównanie z Autodoc, Autodoc Club, Yanosik, Fuelio, Drivvo i Carly na podstawi
 
 ## Jak pracowałem z AI
 
-Na co dzień pracuję w .NET/C#; React Native i Expo poznawałem przy tym zadaniu, więc całość zbudowałem z Claude Code (Claude Opus) w jednej sesji. Pełny eksport sesji jest w repozytorium: [docs/ai-session.md](docs/ai-session.md).
+Na co dzień pracuję w .NET/C#; React Native i Expo poznawałem przy tym zadaniu, więc całość zbudowałem z Claude Code (Claude Opus) w jednej sesji. Eksport sesji: [docs/ai-session.md](docs/ai-session.md) (do czytania) i [docs/ai-session-raw.zip](docs/ai-session-raw.zip) (pełne pliki sesji i podagentów). Usunąłem z nich tylko mój e-mail, treść prywatnego zestawu reguł agenta, prompt systemowy aplikacji i ścieżki do ~/.claude; każde takie miejsce jest oznaczone. Eksport powstał o 18:09, przed publikacją nagrania i szkicem odpowiedzi na maila.
 
 Używam własnego, prywatnego zestawu reguł i umiejętności dla agenta. Wymusza on kolejność pracy: pytania o decyzje projektowe przed kodem (z numerowaną listą decyzji), logowanie pomysłów poza zakresem zamiast ich wdrażania, testy tylko dla prawdziwej logiki, a na koniec przegląd przez świeżych agentów, którzy nie pisali kodu. Do researchu (konkurencja, zdjęcie z wolną licencją) i przeglądów agent uruchamiał osobnych podagentów. Ich wnioski trafiały na czat, a ja decydowałem, co przyjąć.
 
@@ -126,7 +126,7 @@ Na końcu trzech świeżych recenzentów (standardy kodu, zgodność z mailem, U
 
 ## Czas
 
-Ok. 1 h 40 min do wersji finalnej kodu (13.12.2026, 16:08–17:49), plus README, nagranie i eksport. Rzeczywiste godziny bez zaokrąglania są w [TIMELOG.md](TIMELOG.md).
+Ok. 1 h 40 min do wersji finalnej kodu (13.12.2026, 16:08–17:49). Przeglądy, poprawki po nich, README, test czystego klonu, nagranie i eksport zajęły kolejne ok. 35 min (do 18:25). Rzeczywiste godziny bez zaokrąglania są w [TIMELOG.md](TIMELOG.md).
 
 ## Co zrobiłbym dalej
 
@@ -140,4 +140,4 @@ Pełna lista z priorytetami: [IDEAS.md](IDEAS.md).
 
 ## Nagranie
 
-[docs/demo.mp4](docs/demo.mp4): ok. 45 s z emulatora (ekran główny, zmiana auta, drawer, zamknięcie gestem, ponowne otwarcie z inną wskazówką).
+[docs/demo.mp4](docs/demo.mp4): 45 s z emulatora Pixel 8, nagrane z czystego klonu repozytorium. Kolejno: ekran główny, zmiana auta na stan „Nie jedź”, drawer, zamknięcie gestem, ponowne otwarcie z inną wskazówką, „Napraw sam” i „Już zrobione” z przesunięciem pozycji do „Zrobione”. Punkty dotyku są włączone, żeby było widać gesty. Emulator nie wibruje; haptykę widać w logu.
